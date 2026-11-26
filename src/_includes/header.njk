@@ -1,0 +1,141 @@
+<header class="bg-green">
+  <div class="my-container">
+    <div class="header">
+      <div class="btn-menu-header">
+        <!-- Nút 3 gạch trên thanh header -->
+        <button class="hamburger-btn" id="menuToggle" aria-label="Mở menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- Lớp nền mờ khi mở menu -->
+        <div class="menu-overlay" id="menuOverlay"></div>
+
+        <!-- Menu trượt ra -->
+        <nav class="mobile-menu" id="mobileMenu">
+          <div class="mobile-menu-header">
+            <h3>Danh mục</h3>
+            <button class="close-btn" id="menuClose">✕</button>
+          </div>
+          <ul class="mobile-menu-list">
+            <li><a href="/">Trang chủ</a></li>
+            <li><a href="/san-pham/">Rau củ</a></li>
+            <li><a href="/tin-tuc/">Tin tức</a></li>
+            <li><a href="/lien-he/">Liên hệ</a></li>
+          </ul>
+          <!-- nút đăng kí/đăng nhập -->
+          <div class="mobile-auth-buttons">
+            <a href="/tai-khoan/" class="btn-auth btn-login">Đăng nhập</a>
+            <a href="/tai-khoan/" class="btn-auth btn-register">Đăng ký</a>
+          </div>
+        </nav>
+      </div>
+      <!-- logo -->
+      <a class="header__brand" href="/">
+        <img
+          src="/images/logo-trang.png"
+          alt="logo-header"
+          class="logo-header"
+        />
+        <div class="brand-text">
+          <div class="brand-title">Rau Tươi Mỗi Ngày</div>
+          <div class="brand-slogan">Tươi ngon từ nông trại đến bàn ăn</div>
+        </div>
+      </a>
+
+      <div class="header-right">
+        <!-- tìm kiếm ở màn hình <768px, >=768px-->
+        <div class="search-box">
+          <input type="text" placeholder="Tìm kiếm..." class="search-input" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-search preview-icon"
+          >
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
+          </svg>
+        </div>
+        <!-- user -->
+        <a href="/tai-khoan/" class="user-btn" aria-label="Tài khoản">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-user-round preview-icon"
+          >
+            <circle cx="12" cy="8" r="5" />
+            <path d="M20 21a8 8 0 0 0-16 0" />
+          </svg>
+        </a>
+        <!-- giỏ hàng -->
+        <a href="/gio-hang/" class="cart-btn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-shopping-cart preview-icon"
+          >
+            <path
+              d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"
+            />
+            <path
+              d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"
+            />
+            <circle cx="18" cy="20" r="2" />
+            <circle cx="8" cy="20" r="2" />
+          </svg>
+          <span class="badge" data-cart-count></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <ul class="nav-list">
+      <li class="nav-item {% if page.url == '/' %}active{% endif %}">
+        <a href="/">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3z" />
+          </svg>
+          Trang chủ
+        </a>
+      </li>
+      <li class="nav-item {% if '/san-pham' in page.url %}active{% endif %}">
+        <a href="/san-pham/">Rau củ</a>
+      </li>
+
+      <li class="nav-item {% if '/tin-tuc' in page.url %}active{% endif %}">
+        <a href="/tin-tuc/">Tin tức</a>
+      </li>
+      <li class="nav-item {% if '/lien-he' in page.url %}active{% endif %}">
+        <a href="/lien-he/">Liên hệ</a>
+      </li>
+    </ul>
+  </nav>
+</header>

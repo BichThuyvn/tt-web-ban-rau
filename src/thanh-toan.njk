@@ -1,0 +1,286 @@
+---
+layout: base.njk
+title: Thanh toán
+permalink: /thanh-toan/
+---
+
+{% set bannerTitle = "Thanh toán đơn hàng" %}
+{% set bannerSubtitle = "Vui lòng điền thông tin để hoàn tất đơn hàng của bạn" %}
+{% set bannerImage = "/images/cart-banner.png" %}
+{% set bannerIcon %}
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/>
+    <path d="M2 21c0-3 1.9-5.4 5.1-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+{% endset %}
+
+<section class="checkout" data-endpoint="{{ checkout.orderEndpoint }}">
+
+  <nav class="breadcrumb breadcrumb--page" aria-label="Breadcrumb">
+    <ol>
+      <li>
+        <a href="/">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3z"/>
+          </svg>
+          Trang chủ
+        </a>
+      </li>
+      <li aria-current="page">Thanh toán</li>
+    </ol>
+  </nav>
+
+  
+
+  <!-- Giỏ hàng trống -->
+  <div class="cart-box cart-empty" id="co-empty" hidden>
+    <p>Giỏ hàng của bạn đang trống nên chưa thể thanh toán.</p>
+    <a href="/san-pham/" class="pd-btn pd-btn--primary">Tiếp tục mua sắm</a>
+  </div>
+
+  <form class="co-inner" id="co-form" novalidate hidden>
+
+    <!-- ================= CỘT TRÁI: FORM ================= -->
+    <div class="co-main">
+
+      <!-- 1. Thông tin giao hàng -->
+      <section class="co-card" aria-labelledby="co-h1">
+        <h2 class="co-heading" id="co-h1"><span class="co-step">1</span> Thông tin giao hàng</h2>
+
+        <div class="co-grid">
+          <div class="field">
+            <label for="f-name">Họ và tên <abbr title="Bắt buộc">*</abbr></label>
+            <input id="f-name" name="fullName" type="text" autocomplete="name" placeholder="VD: Nguyễn Thị Lan" />
+            <p class="field-error" data-for="fullName" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-phone">Số điện thoại <abbr title="Bắt buộc">*</abbr></label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="VD: 0987 654 321" />
+            <p class="field-error" data-for="phone" hidden></p>
+          </div>
+
+          <div class="field field--full">
+            <label for="f-email">Email <span class="optional">(không bắt buộc)</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="Để nhận email xác nhận đơn hàng" />
+            <p class="field-error" data-for="email" hidden></p>
+          </div>
+
+          <div class="co-addr field--full">
+            <div class="field">
+              <label for="f-province">Tỉnh/Thành phố <abbr title="Bắt buộc">*</abbr></label>
+              <select id="f-province" name="province" autocomplete="address-level1" data-dropdown data-rows="6" disabled>
+                <option value="">Đang tải...</option>
+              </select>
+              <p class="field-error" data-for="province" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-ward">Phường/Xã/Đặc khu <abbr title="Bắt buộc">*</abbr></label>
+              <select id="f-ward" name="ward" data-dropdown data-rows="6" disabled>
+                <option value="">Chọn Tỉnh/Thành phố trước</option>
+              </select>
+              <p class="field-error" data-for="ward" hidden></p>
+            </div>
+          </div>
+
+          <div class="field field--full">
+            <label for="f-address">Địa chỉ cụ thể <abbr title="Bắt buộc">*</abbr></label>
+            <textarea id="f-address" name="address" rows="3" autocomplete="street-address"
+                      placeholder="Số nhà, ngõ, tên đường..."></textarea>
+            <p class="field-error" data-for="address" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Phương thức vận chuyển -->
+      <section class="co-card" aria-labelledby="co-h2">
+        <h2 class="co-heading" id="co-h2"><span class="co-step">2</span> Phương thức vận chuyển</h2>
+
+        <div class="opt-list">
+          {% for m in checkout.shippingMethods %}
+            <label class="opt">
+              <input type="radio" name="shipping" value="{{ m.id }}" {% if m.default %}checked{% endif %} />
+              <span class="opt-box">
+                <span class="opt-row">
+                  <span class="opt-radio"></span>
+                  <span class="opt-text">
+                    <strong>{{ m.name }}</strong>
+                    <small>{{ m.desc }}</small>
+                  </span>
+                  <span class="opt-fee" data-fee-for="{{ m.id }}">{{ m.fee | vnd }}</span>
+                </span>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- 3. Phương thức thanh toán -->
+      <section class="co-card" aria-labelledby="co-h3">
+        <h2 class="co-heading" id="co-h3"><span class="co-step">3</span> Phương thức thanh toán</h2>
+
+        <div class="opt-list">
+          {% for m in checkout.paymentMethods %}
+            <label class="opt">
+              <input type="radio" name="payment" value="{{ m.id }}" {% if m.default %}checked{% endif %} />
+              <span class="opt-box">
+                <span class="opt-row">
+                  <span class="opt-radio"></span>
+                  <span class="opt-icon{% if m.image %} opt-icon--logo{% endif %}">
+                    {% if m.image %}
+                        <span class="icon-img">
+                            <img src="{{ m.image }}" alt="" loading="lazy" />
+                        </span>
+                    {% else %}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ m.icon | safe }}</svg>
+                    {% endif %}
+                  </span>
+                  <span class="opt-text">
+                    <strong>{{ m.name }}</strong>
+                    <small>{{ m.desc }}</small>
+                  </span>
+                </span>
+
+                {% if m.id == "cod" %}
+                  <span class="opt-detail">
+                    <span class="detail-row"><span>Số tiền cần chuẩn bị</span><strong data-total>0đ</strong></span>
+                    <span class="detail-row"><span>Phí thu hộ</span><strong class="is-free">Miễn phí</strong></span>
+                  </span>
+                {% endif %}
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- 4. Ghi chú -->
+      <section class="co-card" aria-labelledby="co-h4">
+        <h2 class="co-heading" id="co-h4">
+          <span class="co-step">4</span> Ghi chú đơn hàng <span class="optional">(tùy chọn)</span>
+        </h2>
+        <div class="field note-field">
+          <textarea id="f-note" name="note" rows="3" maxlength="200"
+                    aria-label="Ghi chú đơn hàng"
+                    placeholder="VD: Giao hàng buổi sáng, liên hệ trước khi giao..."></textarea>
+          <span class="note-count"><span id="note-count">0</span>/200</span>
+        </div>
+      </section>
+
+      <a href="/gio-hang/" class="cart-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Quay lại giỏ hàng
+      </a>
+    </div>
+
+    <!-- ================= CỘT PHẢI: ĐƠN HÀNG (CHỈ ĐỌC) ================= -->
+    <aside class="co-card co-summary" aria-labelledby="co-sum-title">
+      <h2 class="co-sum-title" id="co-sum-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>
+        </svg>
+        Đơn hàng của bạn
+      </h2>
+
+      <div class="co-table-head" aria-hidden="true">
+        <span>Sản phẩm</span><span>Số lượng</span><span>Đơn giá</span><span>Thành tiền</span>
+      </div>
+      <ul class="co-items" id="co-items"></ul>
+
+      <!-- Mã giảm giá -->
+      <div class="co-coupon">
+        <label for="coupon-input" class="co-coupon-label">Mã giảm giá</label>
+        <div class="co-coupon-row">
+          <input id="coupon-input" type="text" placeholder="Nhập mã giảm giá..." autocomplete="off" />
+          <button type="button" id="coupon-apply">Áp dụng</button>
+        </div>
+        <p class="co-coupon-msg" id="coupon-msg" role="status" hidden></p>
+      </div>
+
+      <!-- Tổng kết -->
+      <p class="sum-row">
+        <span>Tạm tính (<span id="co-count">0</span> sản phẩm)</span>
+        <strong id="co-subtotal">0đ</strong>
+      </p>
+
+      <div class="sum-row sum-row--ship">
+        <span>Phí vận chuyển<small id="co-ship-name"></small></span>
+        <strong id="co-shipping">0đ</strong>
+      </div>
+
+      <p class="sum-row sum-row--discount" id="co-discount-row" hidden>
+        <span>Giảm giá (<span id="co-discount-code"></span>)</span>
+        <strong id="co-discount">−0đ</strong>
+      </p>
+
+      <div class="co-free" id="co-free">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+          <path d="M15 18H9"/>
+          <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+          <circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>
+        </svg>
+        <div class="co-free-body">
+          <p class="co-free-text" id="co-free-text"></p>
+          <div class="co-progress" id="co-progress" role="progressbar"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="co-progress-bar"></span>
+          </div>
+          <p class="co-free-meta"><span id="co-free-now"></span><span id="co-free-goal"></span></p>
+        </div>
+      </div>
+
+      <p class="sum-total">
+        <span>Tổng cộng</span>
+        <strong id="co-total">0đ</strong>
+      </p>
+      <p class="co-saving" id="co-saving" hidden>Bạn đã tiết kiệm <strong id="co-saved">0đ</strong></p>
+
+      <p class="co-error" id="co-error" role="alert" hidden></p>
+
+      <button type="submit" class="pd-btn pd-btn--primary co-submit" id="co-submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+        </svg>
+        <span class="co-submit-text">Đặt hàng</span>
+      </button>
+
+      <p class="co-terms">
+        Bằng việc đặt hàng, bạn đồng ý với
+        <a href="/dieu-khoan/">Điều khoản sử dụng</a> và
+        <a href="/bao-mat/">Chính sách bảo mật</a>
+      </p>
+
+     
+    </aside>
+
+  </form>
+</section>
+
+<!-- Mẫu một dòng sản phẩm (chỉ hiển thị chữ, không có ô nhập hay nút xóa) -->
+<template id="co-item-tpl">
+  <li class="co-item">
+    <div class="co-item-media"><img src="" alt="" /></div>
+    <div class="co-item-info">
+      <h3 class="co-item-name"></h3>
+      <p class="co-item-sku"></p>
+    </div>
+    <div class="co-item-meta">
+      <p class="co-item-qty"></p>
+      <p class="co-item-price"></p>
+    </div>
+    <p class="co-item-total"></p>
+  </li>
+</template>
+
+<script type="application/json" id="co-data">{{ checkout | dump | safe }}</script>
+<script src="/assets/js/dropdown.js" defer></script>
+<script src="/assets/js/checkout-page.js" defer></script>

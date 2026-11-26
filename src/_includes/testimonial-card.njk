@@ -1,0 +1,22 @@
+<li class="review-card">
+  <img class="review-avatar" src="{{ item.avatar }}" alt="{{ item.name }}" loading="lazy" />
+
+  <div class="review-body">
+    <h3 class="review-name">{{ item.name }}</h3>
+
+    <p class="review-stars" aria-label="{{ item.rating }} trên 5 sao">
+      {% for i in range(0, item.rating) %}
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>
+        </svg>
+      {% endfor %}
+    </p>
+
+    <p class="review-content">{{ item.content }}</p>
+
+    <div class="review-footer">
+      <time class="review-date">{{ item.date }}</time>
+      <span class="review-tag">{{ item.tag }}</span>
+    </div>
+  </div>
+</li>

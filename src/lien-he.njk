@@ -1,0 +1,80 @@
+---
+layout: base.njk
+title: Liên hệ với chúng tôi
+permalink: /lien-he/
+---
+
+<section class="pg-section">
+  <nav class="breadcrumb breadcrumb--page" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Trang chủ</a></li>
+      <li aria-current="page">Liên hệ</li>
+    </ol>
+  </nav>
+
+  <div class="pg-container contact-layout">
+    <div class="co-card">
+      <h1 class="os-title">Liên hệ Rau Tươi Mỗi Ngày</h1>
+      <p class="os-text">
+        Chúng tôi luôn sẵn sàng giải đáp thắc mắc về nguồn gốc nông sản, đơn
+        hàng và hợp tác cung ứng.
+      </p>
+
+      <dl class="os-info">
+        <div>
+          <dt>Địa chỉ nông trại &amp; cửa hàng</dt>
+          <dd>Số 02 Nguyễn Đình Chiểu, Vĩnh Thọ, Nha Trang, Khánh Hòa</dd>
+        </div>
+        <div>
+          <dt>Hotline đặt hàng</dt>
+          <dd>0935 947 144 (7:00 – 21:00 hằng ngày)</dd>
+        </div>
+        <div>
+          <dt>Email hỗ trợ</dt>
+          <dd>hotro@rautuoi.vn</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="co-card">
+      <h2 class="os-h">Gửi tin nhắn cho chúng tôi</h2>
+      <form id="contact-form" class="auth-form">
+        <label class="auth-field">
+          <span>Họ và tên *</span>
+          <input
+            type="text"
+            name="name"
+            required
+            placeholder="Nhập họ tên của bạn"
+          />
+        </label>
+        <label class="auth-field">
+          <span>Số điện thoại hoặc Email *</span>
+          <input
+            type="text"
+            name="contact"
+            required
+            placeholder="09xx xxx xxx hoặc email@gmail.com"
+          />
+        </label>
+        <label class="auth-field">
+          <span>Nội dung lời nhắn *</span>
+          <textarea
+            name="message"
+            rows="4"
+            required
+            placeholder="Bạn cần hỗ trợ về vấn đề gì?"
+          ></textarea>
+        </label>
+        <button type="submit" class="pd-btn pd-btn--primary w-full">
+          Gửi liên hệ
+        </button>
+        <p id="contact-status" class="os-email-note" hidden>
+          Cảm ơn bạn! Chúng tôi đã nhận được lời nhắn và sẽ phản hồi sớm nhất.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script src="/assets/js/contact.js" defer></script>

@@ -1,0 +1,44 @@
+---
+layout: base.njk
+title: Quản lý đơn hàng (Admin)
+permalink: /admin/
+---
+
+<section class="pg-section">
+  <nav class="breadcrumb breadcrumb--page" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Trang chủ</a></li>
+      <li><a href="/tai-khoan/">Tài khoản</a></li>
+      <li aria-current="page">Quản lý đơn hàng</li>
+    </ol>
+  </nav>
+
+  <div class="pg-container">
+    <div id="admin-denied" class="co-card" hidden>
+      <h2 class="os-h">Không có quyền truy cập</h2>
+      <p class="os-text">
+        Vui lòng đăng nhập bằng tài khoản quản trị (<code
+          >admin@rautuoi.vn</code
+        >
+        / <code>123456</code>).
+      </p>
+      <a href="/tai-khoan/" class="pd-btn pd-btn--primary"
+        >Đi tới trang Đăng nhập</a
+      >
+    </div>
+
+    <div id="admin-panel" class="co-card" hidden>
+      <div class="order-card__top mb-4">
+        <h1 class="os-h m-0">Danh sách đơn hàng toàn hệ thống</h1>
+        <span id="admin-count" class="order-card__status">0 đơn</span>
+      </div>
+
+      <div id="admin-empty" class="os-text" hidden>
+        Chưa có đơn hàng nào được đặt.
+      </div>
+      <div id="admin-list" class="order-list"></div>
+    </div>
+  </div>
+</section>
+
+<script src="/assets/js/admin.js" defer></script>

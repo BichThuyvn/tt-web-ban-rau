@@ -1,0 +1,248 @@
+---
+layout: base.njk
+title: Trang Chủ
+---
+
+<!-- header -->
+{% include "hero.njk" %}
+<!-- features cam kết-->
+<section class="features">
+  <div class="features-inner">
+    <div class="feature-item">
+      <svg
+        class="feature-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"
+        />
+        <path d="M2 21c0-3 1.9-5.4 5.1-6.4" />
+      </svg>
+      <p class="feature-text">100% rau củ tươi sạch</p>
+    </div>
+
+    <div class="feature-item">
+      <svg
+        class="feature-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+        <path d="M15 18H9" />
+        <path
+          d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"
+        />
+        <circle cx="17" cy="18" r="2" />
+        <circle cx="7" cy="18" r="2" />
+      </svg>
+      <p class="feature-text">Giao hàng nhanh trong 24h</p>
+    </div>
+
+    <div class="feature-item">
+      <svg
+        class="feature-icon"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+        />
+        <path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2" />
+      </svg>
+      <p class="feature-text">An toàn cho sức khỏe</p>
+    </div>
+
+    <div class="feature-item">
+      <svg
+        class="feature-icon"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+        />
+      </svg>
+      <p class="feature-text">Hỗ trợ khách hàng 24/7</p>
+    </div>
+  </div>
+</section>
+<!-- categories -->
+<section class="categories">
+  <div class="categories-inner">
+    <div class="categories-header">
+      <h2 class="categories-title">Danh mục sản phẩm</h2>
+      <a href="/san-pham/" class="categories-more">
+        Xem tất cả
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+
+    <ul class="categories-list">
+      <li>
+        <a href="/san-pham/?cat=rau-an-la" class="category-item">
+          <span class="category-thumb"
+            ><img src="/images/rau-an-la.png" alt="Rau ăn lá"
+          /></span>
+          <span class="category-name">Rau ăn lá</span>
+        </a>
+      </li>
+      <li>
+        <a href="/san-pham/?cat=rau-cu-qua" class="category-item">
+          <span class="category-thumb"
+            ><img src="images/rau-an-cu.png" alt="Rau ăn củ"
+          /></span>
+          <span class="category-name">Rau ăn củ</span>
+        </a>
+      </li>
+      <li>
+        <a href="/san-pham/?cat=thuy-canh" class="category-item">
+          <span class="category-thumb"
+            ><img src="images/thuy-canh.png" alt="Rau thủy canh"
+          /></span>
+          <span class="category-name">Rau thủy canh</span>
+        </a>
+      </li>
+      <li>
+        <a href="/san-pham/?cat=nam" class="category-item">
+          <span class="category-thumb"
+            ><img src="images/nam-tuoi.png" alt="Nấm tươi"
+          /></span>
+          <span class="category-name">Nấm tươi</span>
+        </a>
+      </li>
+      <li>
+        <a href="/san-pham/?cat=nam" class="category-item">
+          <span class="category-thumb"
+            ><img src="images/nam-kho.png" alt="Nấm khô"
+          /></span>
+          <span class="category-name">Nấm khô</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+</section>
+<!-- products -->
+<section class="products">
+  <div class="products-inner">
+    <div class="products-header">
+      <h2 class="products-title">Sản phẩm nổi bật</h2>
+      <a href="/san-pham/" class="products-more">
+        Xem tất cả
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+                                     
+    <ul class="products-list">
+      {% for product in products %}
+        {% if loop.index0 < 6 %}
+          {% include "product-card.njk" %}
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+<!-- reviews -->
+<section class="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header">
+      <h2 class="reviews-title">Khách hàng nói gì về chúng tôi</h2>
+      <a href="/danh-gia/" class="reviews-more">
+        Xem thêm
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <ul class="reviews-list">
+      {% for item in testimonials %}
+        {% include "testimonial-card.njk" %}
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+<!-- farm -->
+<!-- <section class="farm">
+  <div class="farm-inner">
+    <div class="farm-content">
+      <h2 class="farm-title">
+        Từ những nông trại xanh<br />
+        đến bữa ăn của bạn
+      </h2>
+      <p class="farm-desc">
+        Chúng tôi tự hào hợp tác với các nông trại đạt chuẩn VietGAP,
+        đảm bảo rau củ quả luôn tươi ngon, an toàn và giàu dinh dưỡng.
+      </p>
+      <a href="/nong-trai/" class="hero-btn">
+        Khám phá nông trại của chúng tôi
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <ul class="farm-photos">
+      {% for photo in farm.photos %}
+        <li class="farm-photo">
+          <img src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" />
+        </li>
+      {% endfor %}
+    </ul>
+
+    <div class="farm-slogan">
+      Nông sản sạch<br />Vì sức khỏe cộng đồng
+      <svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+      </svg>
+    </div>
+
+  </div>
+</section> -->
+

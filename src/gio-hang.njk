@@ -1,0 +1,207 @@
+---
+layout: base.njk
+title: Giỏ hàng
+permalink: /gio-hang/
+---
+
+{% set bannerImage = "/images/slide-gio-hang.png" %}
+
+<section class="cart" data-free-from="{{ cart.freeShipFrom }}" data-fee="{{ cart.shippingFee }}">
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb breadcrumb--page" aria-label="Breadcrumb">
+    <ol>
+      <li>
+        <a href="/">
+          
+          Trang chủ
+        </a>
+      </li>
+      <li aria-current="page">Giỏ hàng</li>
+    </ol>
+  </nav>
+
+  <!-- Banner -->
+  <header class="page-banner">
+    {% if bannerImage %}
+      <img class="page-banner-img" src="{{ bannerImage }}" alt="" loading="lazy" />
+    {% endif %}
+  </header>
+
+  <!-- Giỏ hàng trống -->
+  <div class="cart-box cart-empty" id="cart-empty" hidden>
+    <p>Giỏ hàng của bạn đang trống.</p>
+    <a href="/san-pham/" class="pd-btn pd-btn--primary">Tiếp tục mua sắm</a>
+  </div>
+
+  <div class="cart-inner" id="cart-content" hidden>
+
+    <!-- Danh sách sản phẩm -->
+    <div class="cart-box cart-main">
+      <div class="cart-top">
+        <h2 class="cart-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+          </svg>
+          <span><span id="cart-count">0</span> sản phẩm trong giỏ hàng</span>
+        </h2>
+        <button type="button" class="cart-clear" id="cart-clear">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          Xóa tất cả
+        </button>
+      </div>
+
+      <div class="cart-head">
+        <label class="cart-check-all" title="Chọn tất cả">
+          <input type="checkbox" id="cart-select-all" checked aria-label="Chọn tất cả sản phẩm" />
+        </label>
+        <span>Sản phẩm</span>
+        <span>Đơn giá</span>
+        <span>Số lượng</span>
+        <span>Thành tiền</span>
+        <span>Thao tác</span>
+      </div>
+
+      <ul class="cart-list" id="cart-list"></ul>
+
+      <a href="/san-pham/" class="cart-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Tiếp tục mua sắm
+      </a>
+    </div>
+
+    <!-- Tổng tiền -->
+    <aside class="cart-box cart-summary">
+      <h2 class="cart-summary-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        Tổng tiền giỏ hàng
+      </h2>
+
+      <p class="sum-row">
+        <span>Tạm tính (<span id="sum-count">0</span> sản phẩm đã chọn)</span>
+        <strong id="sum-subtotal">0đ</strong>
+      </p>
+
+      <p class="sum-row">
+        <span class="sum-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+            <path d="M15 18H9"/>
+            <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+            <circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>
+          </svg>
+          Phí vận chuyển
+        </span>
+        <strong id="sum-shipping">Miễn phí</strong>
+      </p>
+
+      <p class="sum-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="currentColor"/>
+          <path d="m8 12 3 3 5-6" fill="none" stroke="#fff" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Áp dụng miễn phí vận chuyển cho đơn hàng từ {{ cart.freeShipFrom | vnd }}
+      </p>
+
+      <p class="sum-total">
+        <span>Tổng cộng</span>
+        <strong id="sum-total">0đ</strong>
+      </p>
+
+      <div class="cart-actions">
+        <a href="/thanh-toan/" id="btn-checkout" class="pd-btn pd-btn--primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+          </svg>
+          Thanh toán ngay
+        </a>
+        <a href="/san-pham/" class="pd-btn pd-btn--outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Tiếp tục mua sắm
+        </a>
+      </div>
+
+      <h3 class="pay-title">Phương thức thanh toán</h3>
+      <ul class="pay-list">
+        {% for m in cart.paymentMethods %}
+          <li class="pay-item">
+            <span class="pay-icon">
+              {% if m.image %}
+                <img src="{{ m.image }}" alt="" loading="lazy" />
+              {% else %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ m.icon | safe }}</svg>
+              {% endif %}
+            </span>
+            <div>
+              <strong>{{ m.name }}</strong>
+              <span>({{ m.note }})</span>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </aside>
+
+  </div>
+</section>
+
+<!-- Mẫu một dòng sản phẩm, JavaScript sẽ nhân bản -->
+<template id="cart-item-tpl">
+  <li class="cart-item">
+    <label class="cart-item-check">
+      <input type="checkbox" class="cart-select" checked aria-label="Chọn mua sản phẩm này" />
+    </label>
+
+    <div class="cart-item-media"><img src="" alt="" /></div>
+
+    <div class="cart-item-info">
+      <h3 class="cart-item-name"></h3>
+      <p class="cart-item-sku">Mã sản phẩm: <span></span></p>
+      <span class="cart-item-weight"></span>
+    </div>
+
+    <p class="cart-item-price" data-label="Đơn giá"></p>
+
+    <div class="pd-qty">
+      <button type="button" class="cart-minus" aria-label="Giảm số lượng">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+             stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+      </button>
+      <input type="number" class="cart-qty-input" min="1" max="99" aria-label="Số lượng" />
+      <button type="button" class="cart-plus" aria-label="Tăng số lượng">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+             stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+
+    <p class="cart-item-total" data-label="Thành tiền"></p>
+
+    <button type="button" class="cart-item-remove" aria-label="Xóa sản phẩm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/>
+      </svg>
+    </button>
+  </li>
+</template>

@@ -1,0 +1,133 @@
+---
+layout: base.njk
+title: Tài khoản & Đơn hàng
+permalink: /tai-khoan/
+---
+
+<section class="pg-section">
+  <nav class="breadcrumb breadcrumb--page" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Trang chủ</a></li>
+      <li aria-current="page">Tài khoản</li>
+    </ol>
+  </nav>
+
+  <div class="pg-container">
+    <!-- KHỐI 1: CHƯA ĐĂNG NHẬP -->
+    <div id="auth-guest" class="co-card auth-box">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab is-active" data-tab="login">
+          Đăng nhập
+        </button>
+        <button type="button" class="auth-tab" data-tab="register">
+          Đăng ký
+        </button>
+      </div>
+
+      <!-- Form Đăng nhập -->
+      <form id="login-form" class="auth-form">
+        <label class="auth-field">
+          <span>Email hoặc Số điện thoại *</span>
+          <input
+            type="text"
+            name="identifier"
+            required
+            placeholder="Nhập email hoặc SĐT"
+          />
+        </label>
+        <label class="auth-field">
+          <span>Mật khẩu *</span>
+          <input
+            type="password"
+            name="password"
+            required
+            placeholder="Nhập mật khẩu"
+          />
+        </label>
+        <p class="auth-err" id="login-err" hidden></p>
+        <button type="submit" class="pd-btn pd-btn--primary w-full">
+          Đăng nhập
+        </button>
+      </form>
+
+      <!-- Form Đăng ký -->
+      <form id="register-form" class="auth-form" hidden>
+        <label class="auth-field">
+          <span>Họ và tên *</span>
+          <input
+            type="text"
+            name="fullName"
+            required
+            placeholder="Ví dụ: Trần Thị Thu Thảo"
+          />
+        </label>
+        <label class="auth-field">
+          <span>Số điện thoại *</span>
+          <input type="tel" name="phone" required placeholder="0935xxxxxx" />
+        </label>
+        <label class="auth-field">
+          <span>Email *</span>
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder="email@gmail.com"
+          />
+        </label>
+        <label class="auth-field">
+          <span>Mật khẩu *</span>
+          <input
+            type="password"
+            name="password"
+            minlength="6"
+            required
+            placeholder="Tối thiểu 6 ký tự"
+          />
+        </label>
+        <p class="auth-err" id="register-err" hidden></p>
+        <button type="submit" class="pd-btn pd-btn--primary w-full">
+          Tạo tài khoản
+        </button>
+      </form>
+    </div>
+
+    <!-- KHỐI 2: ĐÃ ĐĂNG NHẬP -->
+    <div id="auth-member" class="member-layout" hidden>
+      <aside class="co-card">
+        <h2 class="os-h">Thông tin tài khoản</h2>
+        <dl class="os-info">
+          <div>
+            <dt>Họ tên</dt>
+            <dd id="mb-name">—</dd>
+          </div>
+          <div>
+            <dt>Số điện thoại</dt>
+            <dd id="mb-phone">—</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd id="mb-email">—</dd>
+          </div>
+        </dl>
+        <button
+          type="button"
+          id="btn-logout"
+          class="pd-btn pd-btn--outline w-full mt-4"
+        >
+          Đăng xuất
+        </button>
+      </aside>
+
+      <div class="co-card">
+        <h2 class="os-h">Lịch sử đơn hàng của bạn</h2>
+        <div id="order-history-empty" class="os-text" hidden>
+          Bạn chưa có đơn hàng nào.
+          <a href="/san-pham/" class="">Mua sắm ngay →</a>
+        </div>
+        <div id="order-history-list" class="order-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="/assets/js/auth.js" defer></script>

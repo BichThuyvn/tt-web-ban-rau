@@ -1,0 +1,249 @@
+---
+layout: base.njk
+pagination:
+  data: products
+  size: 1
+  alias: product
+permalink: "/san-pham/{{ product.name | slugify }}/"
+eleventyComputed:
+  title: "{{ product.name }}"
+---
+
+{% set images = product.images or [product.image] %}
+{% set weights = product.weights or ["500g", "1kg", "2kg"] %}
+{% set defaultWeight = product.defaultWeight or "1kg" %}
+
+<section class="pd" data-name="{{ product.name }}" data-price="{{ product.price }}" data-image="{{ images[0] }}">
+  <div class="pd-inner">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li>
+          <a href="/">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3z"/>
+            </svg>
+            Trang chủ
+          </a>
+        </li>
+        <li><a href="/san-pham/">{{ shop.categoryNames[product.category] }}</a></li>
+        <li aria-current="page">{{ product.name }}</li>
+      </ol>
+    </nav>
+    <div class="pd-card">
+      <!-- Thư viện ảnh -->
+      <div class="pd-gallery">
+        <div class="pd-main">
+          <img id="pd-main-img" src="{{ images[0] }}" alt="{{ product.name }}" />
+          <span class="pd-badge">{{ product.badge }} mỗi ngày</span>
+          <button type="button" class="pd-zoom-btn" id="pd-zoom-open" aria-label="Phóng to ảnh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </button>
+        </div>
+
+        {% if images.length > 1 %}
+          <ul class="pd-thumbs">
+            {% for img in images %}
+              <li>
+                <button type="button" class="pd-thumb {% if loop.first %}is-active{% endif %}"
+                        data-src="{{ img }}" aria-label="Xem ảnh {{ loop.index }}">
+                  <img src="{{ img }}" alt="" loading="lazy" />
+                </button>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <!-- Thông tin sản phẩm -->
+      <div class="pd-info">
+        <h1 class="pd-title">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/>
+            <path d="M2 21c0-3 1.9-5.4 5.1-6.4" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          {{ product.name }}
+        </h1>
+
+        <p class="pd-rating">
+          <span class="stars" style="--rate: {{ product.rating / 5 * 100 }}%"
+                role="img" aria-label="{{ product.rating }} trên 5 sao"></span>
+          {{ product.rating }} ({{ product.reviews }} đánh giá)
+        </p>
+
+        <p class="pd-price">
+          <strong>{{ product.price | vnd }}/{{ product.unit }}</strong>
+          {% if product.oldPrice %}<del>{{ product.oldPrice | vnd }}</del>{% endif %}
+        </p>
+
+        {% if product.inStock %}
+          <p class="pd-stock">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="currentColor"/>
+              <path d="m8 12 3 3 5-6" fill="none" stroke="#fff" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Còn hàng
+          </p>
+        {% else %}
+          <p class="pd-stock is-out">Hết hàng</p>
+        {% endif %}
+
+        {% if product.description %}
+          <p class="pd-desc">{{ product.description }}</p>
+        {% endif %}
+
+        <fieldset class="pd-field">
+          <legend class="pd-label">Chọn khối lượng:</legend>
+          <div class="pd-weights">
+            {% for w in weights %}
+              <label class="pd-weight">
+                <input type="radio" name="weight" value="{{ w }}"
+                       {% if w == defaultWeight %}checked{% endif %} />
+                <span>{{ w }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <p class="pd-label">Số lượng:</p>
+        <div class="pd-qty">
+          <button type="button" id="qty-minus" aria-label="Giảm số lượng">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                 stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+          <input type="number" id="pd-qty" value="1" min="1" max="99" aria-label="Số lượng" />
+          <button type="button" id="qty-plus" aria-label="Tăng số lượng">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                 stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+
+        <div class="pd-actions">
+          <button type="button" class="pd-btn pd-btn--primary" id="pd-add"
+                  {% if not product.inStock %}disabled{% endif %}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+            </svg>
+            Thêm vào giỏ hàng
+          </button>
+          <a href="/gio-hang/" class="pd-btn pd-btn--outline"
+             {% if not product.inStock %}aria-disabled="true"{% endif %}>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+            Mua ngay
+          </a>
+        </div>
+      </div>
+
+    </div>
+    <!-- mô tả -->
+    {% if product.detail %}
+    <section class="pd-tabs">
+
+      <div class="pd-tablist" role="tablist" aria-label="Thông tin sản phẩm">
+        <button type="button" role="tab" class="pd-tab is-active" id="tab-desc"
+                aria-controls="panel-desc" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons.leaf | safe }}</svg>
+          Mô tả sản phẩm
+        </button>
+        <button type="button" role="tab" class="pd-tab" id="tab-nutri"
+                aria-controls="panel-nutri" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons.list | safe }}</svg>
+          Thông tin dinh dưỡng
+        </button>
+        <button type="button" role="tab" class="pd-tab" id="tab-review"
+                aria-controls="panel-review" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{{ icons.star | safe }}</svg>
+          Đánh giá khách hàng
+        </button>
+      </div>
+
+      <!-- Tab 1: Mô tả -->
+      <div class="pd-panel" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc">
+        <div class="pd-desc-grid">
+          <div class="pd-desc-text">
+            <h2>{{ product.detail.heading }}</h2>
+            {% for p in product.detail.paragraphs %}
+              <p>{{ p }}</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Dinh dưỡng -->
+      <div class="pd-panel" role="tabpanel" id="panel-nutri" aria-labelledby="tab-nutri" hidden>
+        {% if product.detail.nutrition %}
+          <table class="pd-nutrition">
+            <caption>{{ product.detail.nutrition.note }}</caption>
+            <tbody>
+              {% for r in product.detail.nutrition.rows %}
+                <tr><th scope="row">{{ r.label }}</th><td>{{ r.value }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p>Thông tin dinh dưỡng đang được cập nhật.</p>
+        {% endif %}
+      </div>
+
+      <!-- Tab 3: Đánh giá (tạm dùng dữ liệu đánh giá chung) -->
+      <div class="pd-panel" role="tabpanel" id="panel-review" aria-labelledby="tab-review" hidden>
+        <ul class="reviews-list">
+          {% for item in testimonials %}
+            {% include "testimonial-card.njk" %}
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+    {% endif %} 
+
+    <!-- khối sản phẩm lien quan -->
+    {% set relatedProducts = products | related(product, 4) %}
+    <section class="products related">
+      <div class="products-inner">
+        <div class="products-header">
+          <h2 class="products-title products-title--icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/>
+              <path d="M2 21c0-3 1.9-5.4 5.1-6.4" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Sản phẩm liên quan
+          </h2>
+          <a href="/san-pham/" class="products-more">
+            Xem thêm
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <ul class="products-list related-list">
+          {% for product in relatedProducts %}
+            {% include "product-card.njk" %}
+          {% endfor %}
+        </ul>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- Xem ảnh phóng to -->
+  <dialog class="pd-lightbox" id="pd-lightbox">
+    <button type="button" class="pd-lightbox-close" aria-label="Đóng">&times;</button>
+    <img src="" alt="{{ product.name }}" />
+  </dialog>
+</section>
+
+<script src="/assets/js/product-detail.js" defer></script>

@@ -1,0 +1,70 @@
+---
+layout: base.njk
+pagination:
+  data: news
+  size: 1
+  alias: post
+permalink: "/tin-tuc/{{ post.slug or (post.title | slugify) }}/"
+eleventyComputed:
+  title: "{{ post.title }}"
+---
+
+<section class="news-detail">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb breadcrumb--page" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Trang chủ</a></li>
+        <li><a href="/tin-tuc/">Tin tức</a></li>
+        <li aria-current="page">{{ post.title }}</li>
+      </ol>
+    </nav>
+
+    <article class="article-box">
+      <header class="article-header">
+        {% if post.category %}
+          <span class="article-cat">{{ post.category }}</span>
+        {% endif %}
+        <h1 class="article-title">{{ post.title }}</h1>
+        <p class="article-meta">
+          <span>Ngày đăng: {{ post.date }}</span>
+          {% if post.author %} • <span>Tác giả: {{ post.author }}</span>{% endif %}
+        </p>
+      </header>
+
+      {% if post.image %}
+        <div class="article-cover">
+          <img src="{{ post.image }}" alt="{{ post.title }}" />
+        </div>
+      {% endif %}
+
+      <div class="article-content">
+        {% if post.content is iterable and post.content is not string %}
+          {% for block in post.content %}
+            {% if block.type == "lead" %}
+              <p class="article-lead">{{ block.text }}</p>
+            {% elif block.type == "heading" %}
+              <h2 class="article-h2">{{ block.text }}</h2>
+            {% elif block.type == "list" %}
+              <ul class="article-list">
+                {% for li in block.items %}
+                  <li>{{ li }}</li>
+                {% endfor %}
+              </ul>
+            {% elif block.text %}
+              <p>{{ block.text }}</p>
+            {% else %}
+              <p>{{ block }}</p>
+            {% endif %}
+          {% endfor %}
+        {% else %}
+          {{ post.content | safe }}
+        {% endif %}
+      </div>
+
+      <div class="article-footer">
+        <a href="/tin-tuc/" class="pd-btn pd-btn--outline">← Quay lại danh sách tin tức</a>
+      </div>
+    </article>
+  </div>
+</section>

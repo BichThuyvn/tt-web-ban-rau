@@ -1,0 +1,128 @@
+<section class="farm">
+  <div class="farm-inner">
+    <div class="farm-content">
+      <h2 class="farm-title">
+        Từ những nông trại xanh<br />
+        đến bữa ăn của bạn
+      </h2>
+      <p class="farm-desc">
+        Chúng tôi tự hào hợp tác với các nông trại đạt chuẩn VietGAP,
+        đảm bảo rau củ quả luôn tươi ngon, an toàn và giàu dinh dưỡng.
+      </p>
+      <a href="/nong-trai/" class="hero-btn">
+        Khám phá nông trại của chúng tôi
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <ul class="farm-photos">
+      {% for photo in farm.photos %}
+        <li class="farm-photo">
+          <img src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" />
+        </li>
+      {% endfor %}
+    </ul>
+
+    <div class="farm-slogan">
+      Nông sản sạch<br />Vì sức khỏe cộng đồng
+      <svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+
+    <div class="footer-top">
+
+      <!-- Thương hiệu -->
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <!-- thay bằng ảnh -->
+          <img src="/images/logo-trang.png" alt="logo-trang" >
+          <span>
+            <strong>Rau Tươi Mỗi Ngày</strong>
+            <small>Tươi ngon từ nông trại đến bàn ăn</small>
+          </span>
+        </a>
+
+        <p class="footer-desc">
+          Chúng tôi cung cấp rau củ quả tươi ngon, an toàn,
+          được tuyển chọn từ các nông trại uy tín.
+        </p>
+
+        <ul class="footer-socials">
+          {% for s in footer.socials %}
+            <li>
+              <a href="{{ s.href }}" aria-label="{{ s.name }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  {{ s.icon | safe }}
+                </svg>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- 3 cột liên kết -->
+      {% for col in footer.columns %}
+        <nav class="footer-col" aria-label="{{ col.title }}">
+          <h3 class="footer-heading">{{ col.title }}</h3>
+          <ul>
+            {% for link in col.links %}
+              <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endfor %}
+
+      <!-- Đăng ký nhận tin + tải ứng dụng -->
+      <div class="footer-extra">
+        <h3 class="footer-heading">Đăng ký nhận tin</h3>
+        <form class="footer-form" action="#" method="post">
+          <input type="email" name="email" placeholder="Nhập email của bạn"
+                 aria-label="Email" required />
+          <button type="submit" aria-label="Đăng ký">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </form>
+
+        <h3 class="footer-heading footer-heading--sub">Tải ứng dụng</h3>
+        <div class="footer-apps">
+          <ul class="">
+            {% for app in footer.apps %}
+              <li>
+                <a href="{{ app.href }}">
+                  <img src="{{ app.image }}" alt="{{ app.name }}" loading="lazy" />{{ app.name }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+          <img class="footer-qr" src="{{ footer.qr }}" alt="Mã QR tải ứng dụng" loading="lazy" />
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Rau Tươi Mỗi Ngày.</p>
+      <p class="footer-slogan">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/>
+        </svg>
+        Vì sức khỏe gia đình bạn!
+      </p>
+    </div>
+  </div>
+</footer>

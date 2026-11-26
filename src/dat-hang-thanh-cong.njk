@@ -1,0 +1,174 @@
+---
+layout: base.njk
+title: Đặt hàng thành công
+permalink: /dat-hang-thanh-cong/
+---
+
+{% set os = checkout.orderSuccess %}
+
+<section class="os" id="os-root">
+
+  <nav class="breadcrumb breadcrumb--page" aria-label="Breadcrumb">
+    <ol>
+      <li>
+        <a href="/">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3z"/>
+          </svg>
+          Trang chủ
+        </a>
+      </li>
+      <li aria-current="page">Đặt hàng thành công</li>
+    </ol>
+  </nav>
+
+  <div class="os-inner">
+
+    <!-- LỜI CẢM ƠN -->
+    <div class="co-card os-hero" role="status">
+      <div class="os-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 12.5 4.5 4.5L19 7.5"/>
+        </svg>
+      </div>
+      <h1 class="os-title">Đặt hàng thành công!</h1>
+      <p class="os-lead" id="os-lead">Cảm ơn bạn đã tin tưởng và mua rau sạch của chúng tôi.</p>
+
+      <div class="os-code" id="os-code-box" hidden>
+        <span class="os-code-label">Mã đơn hàng</span>
+        <strong class="os-code-value" id="os-code">—</strong>
+        <button type="button" class="os-copy" id="os-copy-code" data-copy-target="os-code">Sao chép</button>
+      </div>
+
+      <p class="os-email-note" id="os-email-note" hidden>
+        Chúng tôi đã ghi nhận email <strong id="os-email"></strong> để gửi thông tin đơn hàng.
+      </p>
+    </div>
+
+    <!-- HƯỚNG DẪN THANH TOÁN -->
+    <section class="co-card os-pay" id="os-pay" aria-labelledby="os-pay-title" hidden>
+
+      <!-- COD -->
+      <div data-pay="cod" hidden>
+        <h2 class="os-h" id="os-pay-title">Thanh toán khi nhận hàng</h2>
+        <p class="os-text">Bạn không cần thanh toán trước. Vui lòng chuẩn bị tiền mặt và thanh toán cho nhân viên giao hàng khi nhận hàng.</p>
+        <p class="os-amount"><span>Số tiền cần chuẩn bị</span><strong data-os-total>0đ</strong></p>
+      </div>
+
+      <!-- Chuyển khoản -->
+      <div data-pay="bank" hidden>
+        <h2 class="os-h">Chuyển khoản ngân hàng</h2>
+        <p class="os-text">Vui lòng chuyển khoản theo thông tin dưới đây. Đơn hàng sẽ được xử lý ngay sau khi chúng tôi nhận được tiền.</p>
+        <dl class="os-bank">
+          <div><dt>Ngân hàng</dt><dd>{{ os.bank.bankName }}</dd></div>
+          <div><dt>Chủ tài khoản</dt><dd>{{ os.bank.accountName }}</dd></div>
+          <div>
+            <dt>Số tài khoản</dt>
+            <dd>
+              <span id="os-bank-acc">{{ os.bank.accountNumber }}</span>
+              <button type="button" class="os-copy" data-copy-target="os-bank-acc">Sao chép</button>
+            </dd>
+          </div>
+          <div>
+            <dt>Số tiền</dt>
+            <dd><strong data-os-total>0đ</strong></dd>
+          </div>
+          <div>
+            <dt>Nội dung chuyển khoản</dt>
+            <dd>
+              <strong class="os-memo" data-os-code-text>—</strong>
+              <button type="button" class="os-copy" data-copy-target-class="data-os-code-text">Sao chép</button>
+            </dd>
+          </div>
+        </dl>
+        <p class="os-hint">Vui lòng ghi đúng nội dung chuyển khoản để chúng tôi đối soát nhanh nhất.</p>
+      </div>
+
+      <!-- MoMo -->
+      <div data-pay="momo" hidden>
+        <h2 class="os-h">Thanh toán qua ví MoMo</h2>
+        <p class="os-text">Mở ứng dụng MoMo, chọn <strong>Chuyển tiền</strong> và nhập thông tin dưới đây.</p>
+        <dl class="os-bank">
+          <div><dt>Người nhận</dt><dd>{{ os.momo.name }}</dd></div>
+          <div>
+            <dt>Số điện thoại MoMo</dt>
+            <dd>
+              <span id="os-momo-phone">{{ os.momo.phone }}</span>
+              <button type="button" class="os-copy" data-copy-target="os-momo-phone">Sao chép</button>
+            </dd>
+          </div>
+          <div><dt>Số tiền</dt><dd><strong data-os-total>0đ</strong></dd></div>
+          <div>
+            <dt>Lời nhắn</dt>
+            <dd>
+              <strong class="os-memo" data-os-code-text>—</strong>
+              <button type="button" class="os-copy" data-copy-target-class="data-os-code-text">Sao chép</button>
+            </dd>
+          </div>
+        </dl>
+        <p class="os-hint">Vui lòng ghi mã đơn hàng vào lời nhắn để chúng tôi xác nhận thanh toán.</p>
+      </div>
+    </section>
+
+    <!-- CHI TIẾT ĐƠN HÀNG -->
+    <section class="co-card os-detail" id="os-detail" aria-labelledby="os-detail-title" hidden>
+      <h2 class="os-h" id="os-detail-title">Chi tiết đơn hàng</h2>
+
+      <ul class="os-items" id="os-items"></ul>
+
+      <div class="os-sums">
+        <p class="sum-row"><span>Tạm tính</span><strong id="os-subtotal">0đ</strong></p>
+        <p class="sum-row"><span>Phí vận chuyển</span><strong id="os-shipping">0đ</strong></p>
+        <p class="sum-row sum-row--discount" id="os-discount-row" hidden>
+          <span>Giảm giá (<span id="os-discount-code"></span>)</span>
+          <strong id="os-discount">−0đ</strong>
+        </p>
+        <p class="sum-total"><span>Tổng cộng</span><strong data-os-total>0đ</strong></p>
+      </div>
+
+      <dl class="os-info">
+        <div><dt>Người nhận</dt><dd id="os-name">—</dd></div>
+        <div><dt>Số điện thoại</dt><dd id="os-phone">—</dd></div>
+        <div><dt>Địa chỉ giao hàng</dt><dd id="os-address">—</dd></div>
+        <div><dt>Vận chuyển</dt><dd id="os-ship-method">—</dd></div>
+        <div><dt>Thanh toán</dt><dd id="os-pay-method">—</dd></div>
+        <div id="os-note-row" hidden><dt>Ghi chú</dt><dd id="os-note"></dd></div>
+      </dl>
+    </section>
+
+    <!-- TIẾP THEO -->
+    <section class="co-card os-next" aria-labelledby="os-next-title">
+      <h2 class="os-h" id="os-next-title">Quy trình xử lý đơn hàng</h2>
+      <ol class="os-steps">
+        <li>
+          <span class="co-step">1</span>
+          <div><strong>Xác nhận đơn hàng</strong><p>Chúng tôi sẽ gọi điện hoặc nhắn tin để xác nhận đơn với bạn.</p></div>
+        </li>
+        <li>
+          <span class="co-step">2</span>
+          <div><strong>Chuẩn bị &amp; đóng gói</strong><p>Rau được thu hoạch và đóng gói tươi trong ngày.</p></div>
+        </li>
+        <li>
+          <span class="co-step">3</span>
+          <div><strong>Giao hàng tận nơi</strong><p>Nhân viên giao hàng sẽ liên hệ trước khi đến.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- NÚT & HỖ TRỢ -->
+    <div class="os-actions">
+      <a href="/san-pham/" class="pd-btn pd-btn--primary">Tiếp tục mua sắm</a>
+      <a href="/" class="pd-btn pd-btn--outline">Về trang chủ</a>
+    </div>
+
+    <p class="os-support">
+      Cần hỗ trợ? Gọi
+      <a href="tel:{{ os.hotline | replace(' ', '') }}">{{ os.hotline }}</a>
+      {% if os.zalo %}hoặc nhắn Zalo <a href="{{ os.zalo }}" rel="noopener">tại đây</a>{% endif %}
+      {% if os.supportHours %}({{ os.supportHours }}){% endif %}
+    </p>
+  </div>
+</section>
+
+<script src="/assets/js/order-success.js" defer></script>

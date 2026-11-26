@@ -1,0 +1,47 @@
+---
+layout: base.njk
+title: Tin tức & Cẩm nang rau sạch
+permalink: /tin-tuc/
+---
+
+<section class="pg-section">
+  <nav class="breadcrumb breadcrumb--page" aria-label="Breadcrumb">
+    <ol>
+      <li>
+        <a href="/">
+          Trang chủ
+        </a>
+      </li>
+      <li aria-current="page">Tin tức</li>
+    </ol>
+  </nav>
+
+  <div class="pg-container">
+    <header class="pg-head">
+      <h1>Cẩm nang rau sạch &amp; Dinh dưỡng</h1>
+      <p>Chia sẻ kinh nghiệm chọn lựa, bảo quản và chế biến nông sản tươi ngon mỗi ngày.</p>
+    </header>
+
+    <div class="news-grid">
+      {% for item in news %}
+      {% set postUrl = "/tin-tuc/" + (item.slug or (item.title | slugify)) + "/" %}
+      <article class="co-card news-card">
+        <a href="{{ postUrl }}" class="news-card__media">
+          <img src="{{ item.image }}" alt="{{ item.title }}" loading="lazy" />
+          <span class="news-card__tag">{{ item.category }}</span>
+        </a>
+        <div class="news-card__body">
+          <p class="news-card__meta">{{ item.date }} · {{ item.readTime }}</p>
+          <h2 class="news-card__title">
+            <a href="{{ postUrl }}">{{ item.title }}</a>
+          </h2>
+          <p class="news-card__excerpt">{{ item.excerpt }}</p>
+          <a href="{{ postUrl }}" class="news-card__btn">
+            Đọc tiếp →
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
