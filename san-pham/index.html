@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản phẩm</title>
+    <link rel="stylesheet" href="/tt-web-ban-rau/css/bg-images.css">
+    <link rel="stylesheet" href="/tt-web-ban-rau/assets/css/input.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Young+Serif&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Young+Serif&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.20/dist/lenis.css">
+  </head>
+  <body>
+    <header>
+      <!-- Tạm thời viết thẳng hoặc để trống -->
+        <header class="bg-green">
+  <div class="my-container">
+    <div class="header">
+      <div class="btn-menu-header">
+        <!-- Nút 3 gạch trên thanh header -->
+        <button class="hamburger-btn" id="menuToggle" aria-label="Mở menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- Lớp nền mờ khi mở menu -->
+        <div class="menu-overlay" id="menuOverlay"></div>
+
+        <!-- Menu trượt ra -->
+        <nav class="mobile-menu" id="mobileMenu">
+          <div class="mobile-menu-header">
+            <h3>Danh mục</h3>
+            <button class="close-btn" id="menuClose">✕</button>
+          </div>
+          <ul class="mobile-menu-list">
+            <li><a href="/tt-web-ban-rau/">Trang chủ</a></li>
+            <li><a href="/tt-web-ban-rau/san-pham/">Rau củ</a></li>
+            <li><a href="/tt-web-ban-rau/tin-tuc/">Tin tức</a></li>
+            <li><a href="/tt-web-ban-rau/lien-he/">Liên hệ</a></li>
+          </ul>
+          <!-- nút đăng kí/đăng nhập -->
+          <div class="mobile-auth-buttons">
+            <a href="/tt-web-ban-rau/tai-khoan/" class="btn-auth btn-login">Đăng nhập</a>
+            <a href="/tt-web-ban-rau/tai-khoan/" class="btn-auth btn-register">Đăng ký</a>
+          </div>
+        </nav>
+      </div>
+      <!-- logo -->
+      <a class="header__brand" href="/tt-web-ban-rau/">
+        <img src="/tt-web-ban-rau/images/logo-trang.png" alt="logo-header" class="logo-header">
+        <div class="brand-text">
+          <div class="brand-title">Rau Tươi Mỗi Ngày</div>
+          <div class="brand-slogan">Tươi ngon từ nông trại đến bàn ăn</div>
+        </div>
+      </a>
+
+      <div class="header-right">
+        <!-- tìm kiếm ở màn hình <768px, >=768px-->
+        <div class="search-box">
+          <input type="text" placeholder="Tìm kiếm..." class="search-input">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search preview-icon">
+            <path d="m21 21-4.34-4.34"></path>
+            <circle cx="11" cy="11" r="8"></circle>
+          </svg>
+        </div>
+        <!-- user -->
+        <a href="/tt-web-ban-rau/tai-khoan/" class="user-btn" aria-label="Tài khoản">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round preview-icon">
+            <circle cx="12" cy="8" r="5"></circle>
+            <path d="M20 21a8 8 0 0 0-16 0"></path>
+          </svg>
+        </a>
+        <!-- giỏ hàng -->
+        <a href="/tt-web-ban-rau/gio-hang/" class="cart-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart preview-icon">
+            <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"></path>
+            <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"></path>
+            <circle cx="18" cy="20" r="2"></circle>
+            <circle cx="8" cy="20" r="2"></circle>
+          </svg>
+          <span class="badge" data-cart-count=""></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <ul class="nav-list">
+      <li class="nav-item ">
+        <a href="/tt-web-ban-rau/">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3z"></path>
+          </svg>
+          Trang chủ
+        </a>
+      </li>
+      <li class="nav-item active">
+        <a href="/tt-web-ban-rau/san-pham/">Rau củ</a>
+      </li>
+
+      <li class="nav-item ">
+        <a href="/tt-web-ban-rau/tin-tuc/">Tin tức</a>
+      </li>
+      <li class="nav-item ">
+        <a href="/tt-web-ban-rau/lien-he/">Liên hệ</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+        
+        
+    </header>
+    <main>
+      
+<section class="shop">
+  <div class="shop-inner">
+
+    <button type="button" class="shop-toggle" id="filter-toggle" aria-expanded="false" aria-controls="shop-sidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 3H2l8 9.46V19l4 2v-8.54z"></path>
+      </svg>
+      Bộ lọc
+    </button>
+
+    <!-- Sidebar bộ lọc -->
+    <aside class="shop-sidebar" id="shop-sidebar">
+      <form class="filter" id="shop-filter" autocomplete="off">
+        <h2 class="filter-title">Bộ lọc sản phẩm</h2>
+
+        <fieldset class="filter-group">
+          <legend>Khoảng giá</legend>
+
+          
+            <label class="filter-option">
+              <input type="radio" name="price" value="0-20000">
+              Dưới 20.000đ
+            </label>
+          
+            <label class="filter-option">
+              <input type="radio" name="price" value="20000-50000">
+              20.000đ - 50.000đ
+            </label>
+          
+            <label class="filter-option">
+              <input type="radio" name="price" value="50000-100000">
+              50.000đ - 100.000đ
+            </label>
+          
+            <label class="filter-option">
+              <input type="radio" name="price" value="100000-200000">
+              Trên 100.000đ
+            </label>
+          
+
+          <div class="range" id="range">
+            <span class="range-track"></span>
+            <input type="range" id="range-min" min="0" max="200000" step="1000" value="0" aria-label="Giá thấp nhất">
+            <input type="range" id="range-max" min="0" max="200000" step="1000" value="200000" aria-label="Giá cao nhất">
+          </div>
+
+          <div class="price-inputs">
+            <input type="number" id="price-min" min="0" max="200000" step="1000" value="0" aria-label="Giá từ">
+            <span>-</span>
+            <input type="number" id="price-max" min="0" max="200000" step="1000" value="200000" aria-label="Giá đến">
+          </div>
+
+          <button type="button" class="filter-apply" id="price-apply">Áp dụng</button>
+        </fieldset>
+
+        
+          <fieldset class="filter-group">
+            <legend>Danh mục</legend>
+            
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="rau-an-la">
+                Rau ăn lá
+              </label>
+            
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="rau-cu-qua">
+                Rau củ quả
+              </label>
+            
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="trai-cay">
+                Trái cây
+              </label>
+            
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="nam">
+                Nấm
+              </label>
+            
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="thuy-canh">
+                Thủy canh
+              </label>
+            
+          </fieldset>
+        
+          <fieldset class="filter-group">
+            <legend>Xuất xứ</legend>
+            
+              <label class="filter-option">
+                <input type="checkbox" name="origin" value="da-lat">
+                Đà Lạt
+              </label>
+            
+              <label class="filter-option">
+                <input type="checkbox" name="origin" value="huu-co">
+                Nông sản hữu cơ
+              </label>
+            
+              <label class="filter-option">
+                <input type="checkbox" name="origin" value="mien-bac">
+                Miền Bắc
+              </label>
+            
+              <label class="filter-option">
+                <input type="checkbox" name="origin" value="mien-trung">
+                Miền Trung
+              </label>
+            
+              <label class="filter-option">
+                <input type="checkbox" name="origin" value="mien-nam">
+                Miền Nam
+              </label>
+            
+          </fieldset>
+        
+          <fieldset class="filter-group">
+            <legend>Tình trạng</legend>
+            
+              <label class="filter-option">
+                <input type="checkbox" name="status" value="discount">
+                Đang giảm giá
+              </label>
+            
+              <label class="filter-option">
+                <input type="checkbox" name="status" value="instock">
+                Còn hàng
+              </label>
+            
+              <label class="filter-option">
+                <input type="checkbox" name="status" value="outofstock">
+                Hết hàng
+              </label>
+            
+          </fieldset>
+        
+
+        <button type="button" class="filter-reset" id="filter-reset">Xóa bộ lọc</button>
+      </form>
+    </aside>
+
+    <!-- Nội dung chính -->
+    <div class="shop-main">
+      <div class="shop-toolbar">
+        <h1 class="shop-title">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"></path>
+            <path d="M2 21c0-3 1.9-5.4 5.1-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          Sản phẩm nổi bật
+        </h1>
+
+        <label class="shop-sort">
+          <span>Sắp xếp theo:</span>
+          <select id="shop-sort">
+            
+              <option value="price-asc">Giá thấp đến cao</option>
+            
+              <option value="price-desc">Giá cao đến thấp</option>
+            
+              <option value="rating">Đánh giá cao</option>
+            
+          </select>
+        </label>
+      </div>
+
+      <ul class="shop-grid" id="shop-grid">
+        
+          <li class="product-card" data-sku="RM001" data-price="12000" data-rating="4.8" data-category="rau-an-la" data-origin="da-lat" data-discount="1" data-instock="1">
+  <div class="product-thumb">
+    <img src="/tt-web-ban-rau/images/rau-muong.png" alt="Rau muống" loading="lazy">
+    
+      <span class="product-badge">Tươi ngon</span>
+    
+  </div>
+
+  <h3 class="product-name">
+    <a href="/tt-web-ban-rau/san-pham/rau-muong/" class="product-link">Rau muống</a>
+  </h3>
+
+  <p class="product-price">
+    <strong>12.000đ/kg</strong>
+    
+      <del>16.000đ</del>
+    
+  </p>
+
+  <p class="product-rating">
+    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path>
+    </svg>
+    4.8 (120)
+  </p>
+
+  <button type="button" class="product-btn">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+    </svg>
+    Thêm vào giỏ
+  </button>
+</li>
+        
+          <li class="product-card" data-sku="CC002" data-price="25000" data-rating="4.9" data-category="rau-cu-qua" data-origin="da-lat" data-discount="1" data-instock="1">
+  <div class="product-thumb">
+    <img src="/tt-web-ban-rau/images/ca-chua.png" alt="Cà chua" loading="lazy">
+    
+      <span class="product-badge">Tươi ngon</span>
+    
+  </div>
+
+  <h3 class="product-name">
+    <a href="/tt-web-ban-rau/san-pham/ca-chua/" class="product-link">Cà chua</a>
+  </h3>
+
+  <p class="product-price">
+    <strong>25.000đ/kg</strong>
+    
+      <del>32.000đ</del>
+    
+  </p>
+
+  <p class="product-rating">
+    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path>
+    </svg>
+    4.9 (95)
+  </p>
+
+  <button type="button" class="product-btn">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+    </svg>
+    Thêm vào giỏ
+  </button>
+</li>
+        
+          <li class="product-card" data-sku="CR003" data-price="20000" data-rating="4.7" data-category="rau-cu-qua" data-origin="da-lat" data-discount="1" data-instock="1">
+  <div class="product-thumb">
+    <img src="/tt-web-ban-rau/images/ca-rot.png" alt="Cà rốt" loading="lazy">
+    
+      <span class="product-badge">Tươi ngon</span>
+    
+  </div>
+
+  <h3 class="product-name">
+    <a href="/tt-web-ban-rau/san-pham/ca-rot/" class="product-link">Cà rốt</a>
+  </h3>
+
+  <p class="product-price">
+    <strong>20.000đ/kg</strong>
+    
+      <del>26.000đ</del>
+    
+  </p>
+
+  <p class="product-rating">
+    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path>
+    </svg>
+    4.7 (88)
+  </p>
+
+  <button type="button" class="product-btn">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+    </svg>
+    Thêm vào giỏ
+  </button>
+</li>
+        
+          <li class="product-card" data-sku="BC004" data-price="28000" data-rating="4.8" data-category="rau-an-la" data-origin="da-lat" data-discount="1" data-instock="1">
+  <div class="product-thumb">
+    <img src="/tt-web-ban-rau/images/bong-cai-xanh.png" alt="Bông cải xanh" loading="lazy">
+    
+      <span class="product-badge">Tươi ngon</span>
+    
+  </div>
+
+  <h3 class="product-name">
+    <a href="/tt-web-ban-rau/san-pham/bong-cai-xanh/" class="product-link">Bông cải xanh</a>
+  </h3>
+
+  <p class="product-price">
+    <strong>28.000đ/kg</strong>
+    
+      <del>36.000đ</del>
+    
+  </p>
+
+  <p class="product-rating">
+    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path>
+    </svg>
+    4.8 (102)
+  </p>
+
+  <button type="button" class="product-btn">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+    </svg>
+    Thêm vào giỏ
+  </button>
+</li>
+        
+          <li class="product-card" data-sku="KT005" data-price="18000" data-rating="4.6" data-category="rau-cu-qua" data-origin="da-lat" data-discount="1" data-instock="1">
+  <div class="product-thumb">
+    <img src="/tt-web-ban-rau/images/khoai-tay.png" alt="Khoai tây" loading="lazy">
+    
+      <span class="product-badge">Tươi ngon</span>
+    
+  </div>
+
+  <h3 class="product-name">
+    <a href="/tt-web-ban-rau/san-pham/khoai-tay/" class="product-link">Khoai tây</a>
+  </h3>
+
+  <p class="product-price">
+    <strong>18.000đ/kg</strong>
+    
+      <del>24.000đ</del>
+    
+  </p>
+
+  <p class="product-rating">
+    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path>
+    </svg>
+    4.6 (76)
+  </p>
+
+  <button type="button" class="product-btn">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+    </svg>
+    Thêm vào giỏ
+  </button>
+</li>
+        
+          <li class="product-card" data-sku="XL006" data-price="10000" data-rating="4.7" data-category="thuy-canh" data-origin="da-lat" data-discount="1" data-instock="1">
+  <div class="product-thumb">
+    <img src="/tt-web-ban-rau/images/xa-lach.png" alt="Xà lách" loading="lazy">
+    
+      <span class="product-badge">Tươi ngon</span>
+    
+  </div>
+
+  <h3 class="product-name">
+    <a href="/tt-web-ban-rau/san-pham/xa-lach/" class="product-link">Xà lách</a>
+  </h3>
+
+  <p class="product-price">
+    <strong>10.000đ/kg</strong>
+    
+      <del>13.000đ</del>
+    
+  </p>
+
+  <p class="product-rating">
+    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path>
+    </svg>
+    4.7 (64)
+  </p>
+
+  <button type="button" class="product-btn">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+    </svg>
+    Thêm vào giỏ
+  </button>
+</li>
+        
+          <li class="product-card" data-sku="ND007" data-price="10000" data-rating="4.7" data-category="nam" data-origin="mien-trung" data-discount="1" data-instock="1">
+  <div class="product-thumb">
+    <img src="/tt-web-ban-rau/images/nam-dai.png" alt="Nấm dai" loading="lazy">
+    
+      <span class="product-badge">Tươi ngon</span>
+    
+  </div>
+
+  <h3 class="product-name">
+    <a href="/tt-web-ban-rau/san-pham/nam-dai/" class="product-link">Nấm dai</a>
+  </h3>
+
+  <p class="product-price">
+    <strong>10.000đ/kg</strong>
+    
+      <del>13.000đ</del>
+    
+  </p>
+
+  <p class="product-rating">
+    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path>
+    </svg>
+    4.7 (64)
+  </p>
+
+  <button type="button" class="product-btn">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+    </svg>
+    Thêm vào giỏ
+  </button>
+</li>
+        
+          <li class="product-card" data-sku="MN008" data-price="10000" data-rating="4.7" data-category="nam" data-origin="mien-trung" data-discount="1" data-instock="1">
+  <div class="product-thumb">
+    <img src="/tt-web-ban-rau/images/moc-nhi.png" alt="Mộc nhĩ" loading="lazy">
+    
+      <span class="product-badge">Tươi ngon</span>
+    
+  </div>
+
+  <h3 class="product-name">
+    <a href="/tt-web-ban-rau/san-pham/moc-nhi/" class="product-link">Mộc nhĩ</a>
+  </h3>
+
+  <p class="product-price">
+    <strong>10.000đ/kg</strong>
+    
+      <del>13.000đ</del>
+    
+  </p>
+
+  <p class="product-rating">
+    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path>
+    </svg>
+    4.7 (64)
+  </p>
+
+  <button type="button" class="product-btn">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+    </svg>
+    Thêm vào giỏ
+  </button>
+</li>
+        
+          <li class="product-card" data-sku="KC009" data-price="17000" data-rating="4.7" data-category="nam" data-origin="mien-trung" data-discount="1" data-instock="1">
+  <div class="product-thumb">
+    <img src="/tt-web-ban-rau/images/kim-cham.png" alt="Kim châm" loading="lazy">
+    
+      <span class="product-badge">Tươi ngon</span>
+    
+  </div>
+
+  <h3 class="product-name">
+    <a href="/tt-web-ban-rau/san-pham/kim-cham/" class="product-link">Kim châm</a>
+  </h3>
+
+  <p class="product-price">
+    <strong>17.000đ/kg</strong>
+    
+      <del>22.000đ</del>
+    
+  </p>
+
+  <p class="product-rating">
+    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path>
+    </svg>
+    4.7 (64)
+  </p>
+
+  <button type="button" class="product-btn">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+    </svg>
+    Thêm vào giỏ
+  </button>
+</li>
+        
+          <li class="product-card is-out-of-stock" data-sku="DG010" data-price="17000" data-rating="4.7" data-category="nam" data-origin="mien-trung" data-discount="1" data-instock="0">
+  <div class="product-thumb">
+    <img src="/tt-web-ban-rau/images/nam-dui-ga.png" alt="Nấm đùi gà" loading="lazy">
+    
+      <span class="product-badge product-badge--out">Hết hàng</span>
+    
+  </div>
+
+  <h3 class="product-name">
+    <a href="/tt-web-ban-rau/san-pham/nam-dui-ga/" class="product-link">Nấm đùi gà</a>
+  </h3>
+
+  <p class="product-price">
+    <strong>17.000đ/kg</strong>
+    
+      <del>22.000đ</del>
+    
+  </p>
+
+  <p class="product-rating">
+    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path>
+    </svg>
+    4.7 (64)
+  </p>
+
+  <button type="button" class="product-btn" disabled="">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+    </svg>
+    Thêm vào giỏ
+  </button>
+</li>
+        
+          <li class="product-card is-out-of-stock" data-sku="DC011" data-price="17000" data-rating="4.7" data-category="nam" data-origin="mien-trung" data-discount="1" data-instock="0">
+  <div class="product-thumb">
+    <img src="/tt-web-ban-rau/images/nam-dong-co.png" alt="Nấm đông cô" loading="lazy">
+    
+      <span class="product-badge product-badge--out">Hết hàng</span>
+    
+  </div>
+
+  <h3 class="product-name">
+    <a href="/tt-web-ban-rau/san-pham/nam-dong-co/" class="product-link">Nấm đông cô</a>
+  </h3>
+
+  <p class="product-price">
+    <strong>17.000đ/kg</strong>
+    
+      <del>22.000đ</del>
+    
+  </p>
+
+  <p class="product-rating">
+    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path>
+    </svg>
+    4.7 (64)
+  </p>
+
+  <button type="button" class="product-btn" disabled="">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+    </svg>
+    Thêm vào giỏ
+  </button>
+</li>
+        
+      </ul>
+
+      <p class="shop-empty" id="shop-empty" hidden="">
+        Không có sản phẩm nào phù hợp với bộ lọc của bạn.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script src="/tt-web-ban-rau/assets/js/shop.js" defer=""></script>
+    </main>
+    <footer>
+      <!-- Tạm thời viết thẳng hoặc để trống -->
+
+        
+        <section class="farm">
+  <div class="farm-inner">
+    <div class="farm-content">
+      <h2 class="farm-title">
+        Từ những nông trại xanh<br>
+        đến bữa ăn của bạn
+      </h2>
+      <p class="farm-desc">
+        Chúng tôi tự hào hợp tác với các nông trại đạt chuẩn VietGAP,
+        đảm bảo rau củ quả luôn tươi ngon, an toàn và giàu dinh dưỡng.
+      </p>
+      <a href="/tt-web-ban-rau/nong-trai/" class="hero-btn">
+        Khám phá nông trại của chúng tôi
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+
+    <ul class="farm-photos">
+      
+        <li class="farm-photo">
+          <img src="/tt-web-ban-rau/images/img-farm-1.png" alt="Rau xanh tươi tại nông trại" loading="lazy">
+        </li>
+      
+        <li class="farm-photo">
+          <img src="/tt-web-ban-rau/images/img-farm-2.png" alt="Biển chứng nhận VietGAP" loading="lazy">
+        </li>
+      
+        <li class="farm-photo">
+          <img src="/tt-web-ban-rau/images/farm.png" alt="Nhà màng trồng rau" loading="lazy">
+        </li>
+      
+    </ul>
+
+    <div class="farm-slogan">
+      Nông sản sạch<br>Vì sức khỏe cộng đồng
+      <svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+
+    <div class="footer-top">
+
+      <!-- Thương hiệu -->
+      <div class="footer-brand">
+        <a href="/tt-web-ban-rau/" class="footer-logo">
+          <!-- thay bằng ảnh -->
+          <img src="/tt-web-ban-rau/images/logo-trang.png" alt="logo-trang">
+          <span>
+            <strong>Rau Tươi Mỗi Ngày</strong>
+            <small>Tươi ngon từ nông trại đến bàn ăn</small>
+          </span>
+        </a>
+
+        <p class="footer-desc">
+          Chúng tôi cung cấp rau củ quả tươi ngon, an toàn,
+          được tuyển chọn từ các nông trại uy tín.
+        </p>
+
+        <ul class="footer-socials">
+          
+            <li>
+              <a href="#" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+              </a>
+            </li>
+          
+            <li>
+              <a href="#" aria-label="Zalo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <text x="12" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" stroke="none">Zalo</text>
+                </svg>
+              </a>
+            </li>
+          
+            <li>
+              <a href="#" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path>
+                </svg>
+              </a>
+            </li>
+          
+            <li>
+              <a href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+              </a>
+            </li>
+          
+            <li>
+              <a href="#" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </a>
+            </li>
+          
+        </ul>
+      </div>
+
+      <!-- 3 cột liên kết -->
+      
+        <nav class="footer-col" aria-label="Danh mục sản phẩm">
+          <h3 class="footer-heading">Danh mục sản phẩm</h3>
+          <ul>
+            
+              <li><a href="#">Rau ăn lá</a></li>
+            
+              <li><a href="#">Rau củ quả</a></li>
+            
+              <li><a href="#">Trái cây</a></li>
+            
+              <li><a href="#">Nấm</a></li>
+            
+              <li><a href="#">Gia vị</a></li>
+            
+              <li><a href="#">Combo tiết kiệm</a></li>
+            
+          </ul>
+        </nav>
+      
+        <nav class="footer-col" aria-label="Hỗ trợ khách hàng">
+          <h3 class="footer-heading">Hỗ trợ khách hàng</h3>
+          <ul>
+            
+              <li><a href="#">Hướng dẫn mua hàng</a></li>
+            
+              <li><a href="#">Chính sách giao hàng</a></li>
+            
+              <li><a href="#">Chính sách đổi trả</a></li>
+            
+              <li><a href="#">Phương thức thanh toán</a></li>
+            
+              <li><a href="#">Câu hỏi thường gặp</a></li>
+            
+          </ul>
+        </nav>
+      
+        <nav class="footer-col" aria-label="Về chúng tôi">
+          <h3 class="footer-heading">Về chúng tôi</h3>
+          <ul>
+            
+              <li><a href="#">Giới thiệu</a></li>
+            
+              <li><a href="#">Chính sách bảo mật</a></li>
+            
+              <li><a href="#">Điều khoản sử dụng</a></li>
+            
+              <li><a href="#">Liên hệ</a></li>
+            
+          </ul>
+        </nav>
+      
+
+      <!-- Đăng ký nhận tin + tải ứng dụng -->
+      <div class="footer-extra">
+        <h3 class="footer-heading">Đăng ký nhận tin</h3>
+        <form class="footer-form" action="#" method="post">
+          <input type="email" name="email" placeholder="Nhập email của bạn" aria-label="Email" required="">
+          <button type="submit" aria-label="Đăng ký">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </form>
+
+        <h3 class="footer-heading footer-heading--sub">Tải ứng dụng</h3>
+        <div class="footer-apps">
+          <ul class="">
+            
+              <li>
+                <a href="#">
+                  <img src="/tt-web-ban-rau/images/apple.png" alt="App Store" loading="lazy">App Store
+                </a>
+              </li>
+            
+              <li>
+                <a href="#">
+                  <img src="/tt-web-ban-rau/images/app.png" alt="Google Play" loading="lazy">Google Play
+                </a>
+              </li>
+            
+          </ul>
+          <img class="footer-qr" src="/tt-web-ban-rau/images/qr.png" alt="Mã QR tải ứng dụng" loading="lazy">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Rau Tươi Mỗi Ngày.</p>
+      <p class="footer-slogan">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"></path>
+        </svg>
+        Vì sức khỏe gia đình bạn!
+      </p>
+    </div>
+  </div>
+</footer>
+    </footer>
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="/tt-web-ban-rau/assets/js/main.js"></script>
+    <script src="/tt-web-ban-rau/assets/js/cart.js" defer=""></script>
+  </body>
+</html>
