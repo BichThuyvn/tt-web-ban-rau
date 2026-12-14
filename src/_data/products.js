@@ -14,9 +14,9 @@ module.exports = [
     description:
       "Rau muống tươi ngon, mọng nước, được tuyển chọn mỗi ngày từ nông trại sạch.",
     images: [
+      "/images/rau-muong.png",
       "/images/rau-muong-1.png",
       "/images/rau-muong-2.png",
-      "/images/rau-muong-3.png",
     ],
     weights: ["500g", "1kg", "2kg"],
     inStock: true,

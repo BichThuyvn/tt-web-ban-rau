@@ -8,6 +8,15 @@
   const vnd = (n) => nf.format(Math.round(n)) + "đ";
   const $ = (sel, scope = document) => scope.querySelector(sel);
 
+  const BASE = window.location.pathname.startsWith("/tt-web-ban-rau")
+    ? "/tt-web-ban-rau"
+    : "";
+  const withBase = (path) => {
+    if (!path || /^(https?:|data:|blob:)/.test(path)) return path;
+    const clean = path.startsWith("/") ? path : `/${path}`;
+    return BASE && !clean.startsWith(BASE) ? `${BASE}${clean}` : clean;
+  };
+
   const form = $("#co-form");
   const el = form.elements;
 
@@ -46,6 +55,7 @@
         const li = tpl.content.firstElementChild.cloneNode(true);
         const img = $("img", li);
         img.src = item.image || "";
+        // img.src = withBase(item.image || "");
         img.alt = item.name;
 
         $(".co-item-name", li).textContent = item.name;
@@ -192,7 +202,8 @@
   });
 
   // ---------- Địa chỉ: Tỉnh/Thành phố -> Phường/Xã ----------
-  const DATA_URL = "/assets/data";
+  // const DATA_URL = "/assets/data";
+  const DATA_URL = `${BASE}/assets/data`;
   const wardCache = {};
 
   function fillSelect(select, options, placeholder) {
@@ -424,8 +435,8 @@
         localStorage.removeItem(KEY);
       }
 
-      location.href =
-        "/dat-hang-thanh-cong/?code=" + encodeURIComponent(result.code);
+      // location.href ="/dat-hang-thanh-cong/?code=" + encodeURIComponent(result.code);
+      location.href = `${BASE}/dat-hang-thanh-cong/?code=${encodeURIComponent(result.code)}`;
     } catch {
       errorBox.textContent =
         "Không gửi được đơn hàng. Vui lòng thử lại sau ít phút.";

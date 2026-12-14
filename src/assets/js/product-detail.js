@@ -1,4 +1,13 @@
 (() => {
+  const BASE = window.location.pathname.startsWith("/tt-web-ban-rau")
+    ? "/tt-web-ban-rau"
+    : "";
+  const withBase = (path) => {
+    if (!path || /^(https?:|data:|blob:)/.test(path)) return path;
+    const clean = path.startsWith("/") ? path : `/${path}`;
+    return BASE && !clean.startsWith(BASE) ? `${BASE}${clean}` : clean;
+  };
+
   const root = document.querySelector(".pd");
   if (!root) return;
 
@@ -9,7 +18,8 @@
   // Đổi ảnh chính khi bấm ảnh nhỏ
   thumbs.forEach((btn) =>
     btn.addEventListener("click", () => {
-      mainImg.src = btn.dataset.src;
+      // mainImg.src = btn.dataset.src;
+      mainImg.src = withBase(btn.dataset.src);
       thumbs.forEach((t) => t.classList.toggle("is-active", t === btn));
     }),
   );
@@ -61,6 +71,7 @@
           name: root.dataset.name,
           sku: root.dataset.sku,
           image: root.dataset.image,
+          // image: withBase(root.dataset.image),
           price: Number(root.dataset.price),
           weight,
           quantity: Number(qty.value),

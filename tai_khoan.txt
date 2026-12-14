@@ -1,0 +1,8 @@
+admin:
+admin@rautuoi.vn
+123456
+
+user:
+
+thaohaha2201@gmail.com
+123456

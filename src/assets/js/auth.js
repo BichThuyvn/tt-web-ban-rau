@@ -136,14 +136,26 @@
     // Nếu là Admin thì hiện nút sang trang duyệt đơn
     let adminLink = document.getElementById("mb-admin-link");
     if (user.role === "admin") {
-      if (!adminLink) {
-        adminLink = document.createElement("a");
-        adminLink.id = "mb-admin-link";
-        adminLink.href = "/admin/";
-        adminLink.className =
-          "pd-btn pd-btn--primary w-full mt-3 no-underline text-center";
-        adminLink.textContent = "Trang duyệt đơn (Admin)";
-        document.getElementById("btn-logout").before(adminLink);
+      // Nếu là Admin thì hiện nút sang trang duyệt đơn
+      const base = window.location.pathname.startsWith("/tt-web-ban-rau")
+        ? "/tt-web-ban-rau"
+        : "";
+      let adminLink = document.getElementById("mb-admin-link");
+      const logoutBtn = document.getElementById("btn-logout");
+
+      if (user.role === "admin") {
+        if (!adminLink) {
+          adminLink = document.createElement("a");
+          adminLink.id = "mb-admin-link";
+          adminLink.href = `${base}/admin/`;
+          adminLink.className =
+            "pd-btn pd-btn--primary w-full no-underline text-center";
+          adminLink.style.marginBottom = "10px";
+          adminLink.textContent = "Trang duyệt đơn (Admin)";
+          logoutBtn.before(adminLink);
+        }
+      } else if (adminLink) {
+        adminLink.remove();
       }
     } else if (adminLink) {
       adminLink.remove();

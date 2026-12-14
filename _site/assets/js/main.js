@@ -58,8 +58,8 @@ if (searchBox) {
       return;
     }
     // window.location.href = `/san-pham/?q=${encodeURIComponent(keyword)}`;
-    const base = window.location.pathname.includes("/rau-tuoi-moi-ngay/")
-      ? "/rau-tuoi-moi-ngay"
+    const base = window.location.pathname.startsWith("/tt-web-ban-rau")
+      ? "/tt-web-ban-rau"
       : "";
     window.location.href = `${base}/san-pham/?q=${encodeURIComponent(keyword)}`;
   }
