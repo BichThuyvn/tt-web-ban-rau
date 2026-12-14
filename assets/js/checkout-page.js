@@ -54,8 +54,8 @@
       ...items.map((item) => {
         const li = tpl.content.firstElementChild.cloneNode(true);
         const img = $("img", li);
-        img.src = item.image || "";
-        // img.src = withBase(item.image || "");
+        // img.src = item.image || "";
+        img.src = withBase(item.image || "");
         img.alt = item.name;
 
         $(".co-item-name", li).textContent = item.name;

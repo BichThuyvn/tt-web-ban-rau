@@ -70,8 +70,8 @@
         detail: {
           name: root.dataset.name,
           sku: root.dataset.sku,
-          image: root.dataset.image,
-          // image: withBase(root.dataset.image),
+          // image: root.dataset.image,
+          image: withBase(root.dataset.image),
           price: Number(root.dataset.price),
           weight,
           quantity: Number(qty.value),
