@@ -4,6 +4,8 @@ title: Sản phẩm
 permalink: /san-pham/
 ---
 
+{% set shopItems = (catalog.all if catalog and catalog.all else products) %}
+
 <section class="shop">
   <div class="shop-inner">
 
@@ -89,7 +91,7 @@ permalink: /san-pham/
       </div>
 
       <ul class="shop-grid" id="shop-grid">
-        {% for product in products %}
+        {% for product in shopItems %}
           {% include "product-card.njk" %}
         {% endfor %}
       </ul>

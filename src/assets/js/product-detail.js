@@ -15,16 +15,13 @@
   const thumbs = [...root.querySelectorAll(".pd-thumb")];
   const qty = root.querySelector("#pd-qty");
 
-  // Đổi ảnh chính khi bấm ảnh nhỏ
   thumbs.forEach((btn) =>
     btn.addEventListener("click", () => {
-      // mainImg.src = btn.dataset.src;
       mainImg.src = withBase(btn.dataset.src);
       thumbs.forEach((t) => t.classList.toggle("is-active", t === btn));
     }),
   );
 
-  // Xem ảnh phóng to
   const box = root.querySelector("#pd-lightbox");
   const boxImg = box.querySelector("img");
   root.querySelector("#pd-zoom-open").addEventListener("click", () => {
@@ -35,7 +32,6 @@
     if (e.target === box || e.target.closest(".pd-lightbox-close")) box.close();
   });
 
-  // Số lượng
   const clamp = (v) => Math.min(99, Math.max(1, Math.floor(Number(v)) || 1));
   root.querySelector("#qty-minus").addEventListener("click", () => {
     qty.value = clamp(qty.value - 1);
@@ -47,49 +43,44 @@
     qty.value = clamp(qty.value);
   });
 
-  // Thêm vào giỏ: phát sự kiện để phần giỏ hàng của bạn lắng nghe
-  // root.querySelector("#pd-add").addEventListener("click", () => {
-  //   const weight = root.querySelector('input[name="weight"]:checked')?.value;
-  //   document.dispatchEvent(
-  //     new CustomEvent("cart:add", {
-  //       detail: {
-  //         name: root.dataset.name,
-  //         price: Number(root.dataset.price),
-  //         weight,
-  //         quantity: Number(qty.value),
-  //       },
-  //     }),
-  //   );
-  // });
-
-  // Thêm vào giỏ / Mua ngay
   const addToCart = () => {
-    const weight = root.querySelector('input[name="weight"]:checked')?.value;
+    const weight =
+      root.querySelector('input[name="weight"]:checked')?.value ||
+      (root.dataset.unit === "combo" ? "1 combo" : "1kg");
+
     document.dispatchEvent(
       new CustomEvent("cart:add", {
         detail: {
           name: root.dataset.name,
-          sku: root.dataset.sku,
-          // image: root.dataset.image,
+          sku: root.dataset.sku || "",
           image: withBase(root.dataset.image),
-          price: Number(root.dataset.price),
+          price: Number(root.dataset.price) || 0,
+          unit: root.dataset.unit === "combo" ? "combo" : "kg",
           weight,
-          quantity: Number(qty.value),
+          quantity: clamp(qty.value),
         },
       }),
     );
   };
-  root.querySelector("#pd-add").addEventListener("click", addToCart);
-  root.querySelector(".pd-btn--outline").addEventListener("click", addToCart);
 
-  // trang chi tiet san pham
-  // Lấy danh sách các nút tab và các khung nội dung tương ứng
+  root.querySelector("#pd-add")?.addEventListener("click", addToCart);
+
+  const buyNow = root.querySelector(".pd-btn--outline");
+  buyNow?.addEventListener("click", (e) => {
+    if (buyNow.getAttribute("aria-disabled") === "true") {
+      e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+    addToCart();
+    window.location.href = withBase("/gio-hang/");
+  });
+
   const tabs = root.querySelectorAll('.pd-tablist [role="tab"]');
   const panels = root.querySelectorAll('[role="tabpanel"]');
 
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => {
-      // 1. Tắt trạng thái active của tất cả nút tab và ẩn hết nội dung
       tabs.forEach((t) => {
         t.classList.remove("is-active");
         t.setAttribute("aria-selected", "false");
@@ -98,7 +89,6 @@
         panel.hidden = true;
       });
 
-      // 2. Bật active cho tab vừa bấm và hiện khung nội dung của nó
       tab.classList.add("is-active");
       tab.setAttribute("aria-selected", "true");
       panels[index].hidden = false;

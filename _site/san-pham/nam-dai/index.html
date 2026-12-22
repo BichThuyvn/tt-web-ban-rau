@@ -122,7 +122,8 @@
 
 
 
-<section class="pd" data-name="Nấm dai" data-price="10000" data-image="/images/nam-dai.png">
+
+<section class="pd" data-name="Nấm dai" data-sku="ND007" data-price="10000" data-unit="kg" data-image="/images/nam-dai.png">
   <div class="pd-inner">
     <!-- Breadcrumb -->
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -139,6 +140,7 @@
         <li aria-current="page">Nấm dai</li>
       </ol>
     </nav>
+
     <div class="pd-card">
       <!-- Thư viện ảnh -->
       <div class="pd-gallery">
@@ -211,8 +213,12 @@
           <p class="pd-desc">Nấm dai tươi sạch, thân giòn sần sật, vị ngọt thanh tự nhiên, giàu đạm thực vật.</p>
         
 
+        
+
         <fieldset class="pd-field">
-          <legend class="pd-label">Chọn khối lượng:</legend>
+          <legend class="pd-label">
+            Chọn khối lượng:
+          </legend>
           <div class="pd-weights">
             
               <label class="pd-weight">
@@ -260,72 +266,71 @@
           </a>
         </div>
       </div>
-
     </div>
-    <!-- mô tả -->
+
+    <!-- Mô tả / Dinh dưỡng / Đánh giá -->
     
-    <section class="pd-tabs">
+      <section class="pd-tabs">
+        <div class="pd-tablist" role="tablist" aria-label="Thông tin sản phẩm">
+          <button type="button" role="tab" class="pd-tab is-active" id="tab-desc" aria-controls="panel-desc" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+            Mô tả sản phẩm
+          </button>
+          <button type="button" role="tab" class="pd-tab" id="tab-nutri" aria-controls="panel-nutri" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+            Thông tin dinh dưỡng
+          </button>
+          <button type="button" role="tab" class="pd-tab" id="tab-review" aria-controls="panel-review" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"></svg>
+            Đánh giá khách hàng
+          </button>
+        </div>
 
-      <div class="pd-tablist" role="tablist" aria-label="Thông tin sản phẩm">
-        <button type="button" role="tab" class="pd-tab is-active" id="tab-desc" aria-controls="panel-desc" aria-selected="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-          Mô tả sản phẩm
-        </button>
-        <button type="button" role="tab" class="pd-tab" id="tab-nutri" aria-controls="panel-nutri" aria-selected="false" tabindex="-1">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-          Thông tin dinh dưỡng
-        </button>
-        <button type="button" role="tab" class="pd-tab" id="tab-review" aria-controls="panel-review" aria-selected="false" tabindex="-1">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"></svg>
-          Đánh giá khách hàng
-        </button>
-      </div>
-
-      <!-- Tab 1: Mô tả -->
-      <div class="pd-panel" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc">
-        <div class="pd-desc-grid">
-          <div class="pd-desc-text">
-            <h2>Nấm dai tươi sạch – Giòn sần sật, ngọt thanh tự nhiên</h2>
-            
-              <p>Nấm dai được nuôi trồng trong nhà kín kiểm soát nhiệt độ và độ ẩm tiêu chuẩn, đảm bảo tai nấm sạch sẽ, không hóa chất kích thích.</p>
-            
-              <p>Khi chế biến nấm giữ được độ giòn dai sần sật đặc trưng và tiết ra vị ngọt thanh tự nhiên mà không cần nhiều gia vị.</p>
-            
-              <p>Phù hợp cho cả món chay và món mặn như nhúng lẩu, xào sả ớt, kho tiêu hoặc nấu súp.</p>
-            
+        <!-- Tab 1: Mô tả -->
+        <div class="pd-panel" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc">
+          <div class="pd-desc-grid">
+            <div class="pd-desc-text">
+              <h2>Nấm dai tươi sạch – Giòn sần sật, ngọt thanh tự nhiên</h2>
+              
+                <p>Nấm dai được nuôi trồng trong nhà kín kiểm soát nhiệt độ và độ ẩm tiêu chuẩn, đảm bảo tai nấm sạch sẽ, không hóa chất kích thích.</p>
+              
+                <p>Khi chế biến nấm giữ được độ giòn dai sần sật đặc trưng và tiết ra vị ngọt thanh tự nhiên mà không cần nhiều gia vị.</p>
+              
+                <p>Phù hợp cho cả món chay và món mặn như nhúng lẩu, xào sả ớt, kho tiêu hoặc nấu súp.</p>
+              
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Tab 2: Dinh dưỡng -->
-      <div class="pd-panel" role="tabpanel" id="panel-nutri" aria-labelledby="tab-nutri" hidden="">
-        
-          <table class="pd-nutrition">
-            <caption>Giá trị dinh dưỡng trung bình trên 100g</caption>
-            <tbody>
-              
-                <tr><th scope="row">Năng lượng</th><td>33 kcal</td></tr>
-              
-                <tr><th scope="row">Carbohydrate</th><td>6.1 g</td></tr>
-              
-                <tr><th scope="row">Chất xơ</th><td>2.3 g</td></tr>
-              
-                <tr><th scope="row">Protein</th><td>3.3 g</td></tr>
-              
-                <tr><th scope="row">Chất béo</th><td>0.4 g</td></tr>
-              
-                <tr><th scope="row">Kali</th><td>420 mg</td></tr>
-              
-            </tbody>
-          </table>
-        
-      </div>
-
-      <!-- Tab 3: Đánh giá (tạm dùng dữ liệu đánh giá chung) -->
-      <div class="pd-panel" role="tabpanel" id="panel-review" aria-labelledby="tab-review" hidden="">
-        <ul class="reviews-list">
+        <!-- Tab 2: Dinh dưỡng -->
+        <div class="pd-panel" role="tabpanel" id="panel-nutri" aria-labelledby="tab-nutri" hidden="">
           
-            <li class="review-card">
+            <table class="pd-nutrition">
+              <caption>Giá trị dinh dưỡng trung bình trên 100g</caption>
+              <tbody>
+                
+                  <tr><th scope="row">Năng lượng</th><td>33 kcal</td></tr>
+                
+                  <tr><th scope="row">Carbohydrate</th><td>6.1 g</td></tr>
+                
+                  <tr><th scope="row">Chất xơ</th><td>2.3 g</td></tr>
+                
+                  <tr><th scope="row">Protein</th><td>3.3 g</td></tr>
+                
+                  <tr><th scope="row">Chất béo</th><td>0.4 g</td></tr>
+                
+                  <tr><th scope="row">Kali</th><td>420 mg</td></tr>
+                
+              </tbody>
+            </table>
+          
+        </div>
+
+        <!-- Tab 3: Đánh giá (tạm dùng dữ liệu đánh giá chung) -->
+        <div class="pd-panel" role="tabpanel" id="panel-review" aria-labelledby="tab-review" hidden="">
+          <ul class="reviews-list">
+            
+              <li class="review-card">
   <img class="review-avatar" src="/tt-web-ban-rau/images/ava1.jpg" alt="Nguyễn Thị Lan" loading="lazy">
 
   <div class="review-body">
@@ -363,8 +368,8 @@
     </div>
   </div>
 </li>
-          
-            <li class="review-card">
+            
+              <li class="review-card">
   <img class="review-avatar" src="/tt-web-ban-rau/images/ava2.jpg" alt="Trần Minh Đức" loading="lazy">
 
   <div class="review-body">
@@ -402,8 +407,8 @@
     </div>
   </div>
 </li>
-          
-            <li class="review-card">
+            
+              <li class="review-card">
   <img class="review-avatar" src="/tt-web-ban-rau/images/ava3.jpg" alt="Lê Thị Hương" loading="lazy">
 
   <div class="review-body">
@@ -441,8 +446,8 @@
     </div>
   </div>
 </li>
-          
-            <li class="review-card">
+            
+              <li class="review-card">
   <img class="review-avatar" src="/tt-web-ban-rau/images/ava4.jpg" alt="Phạm Văn Nam" loading="lazy">
 
   <div class="review-body">
@@ -480,13 +485,13 @@
     </div>
   </div>
 </li>
-          
-        </ul>
-      </div>
-    </section>
-     
+            
+          </ul>
+        </div>
+      </section>
+    
 
-    <!-- khối sản phẩm lien quan -->
+    <!-- Khối sản phẩm liên quan -->
     
     <section class="products related">
       <div class="products-inner">
@@ -653,7 +658,6 @@
 </li>
           
         </ul>
-
       </div>
     </section>
   </div>

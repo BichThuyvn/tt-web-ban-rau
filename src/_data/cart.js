@@ -1,6 +1,6 @@
 module.exports = {
   freeShipFrom: 200000, // đơn từ mức này được miễn phí vận chuyển
-  shippingFee: 20000, // phí vận chuyển khi chưa đủ mức (số tạm, bạn sửa lại)
+  shippingFee: 20000, // phí vận chuyển khi chưa đủ mức
 
   paymentMethods: [
     {

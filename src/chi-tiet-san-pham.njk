@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 pagination:
-  data: products
+  data: catalog.all
   size: 1
   alias: product
 permalink: "/san-pham/{{ product.name | slugify }}/"
@@ -10,10 +10,18 @@ eleventyComputed:
 ---
 
 {% set images = product.images or [product.image] %}
-{% set weights = product.weights or ["500g", "1kg", "2kg"] %}
-{% set defaultWeight = product.defaultWeight or "1kg" %}
+{% set isCombo = product.unit == "combo" or product.type == "combo" %}
+{% set weights = product.weights or (["1 combo", "2 combo"] if isCombo else ["500g", "1kg", "2kg"]) %}
+{% set defaultWeight = product.defaultWeight or ("1 combo" if isCombo else "1kg") %}
 
-<section class="pd" data-name="{{ product.name }}" data-price="{{ product.price }}" data-image="{{ images[0] }}">
+<section
+  class="pd"
+  data-name="{{ product.name }}"
+  data-sku="{{ product.sku or (product.name | slugify) }}"
+  data-price="{{ product.price }}"
+  data-unit="{{ 'combo' if isCombo else 'kg' }}"
+  data-image="{{ images[0] }}"
+>
   <div class="pd-inner">
     <!-- Breadcrumb -->
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -26,16 +34,17 @@ eleventyComputed:
             Trang chủ
           </a>
         </li>
-        <li><a href="/san-pham/">{{ shop.categoryNames[product.category] }}</a></li>
+        <li><a href="/san-pham/">{{ shop.categoryNames[product.category] or ("Combo nấu ăn" if isCombo else "Sản phẩm") }}</a></li>
         <li aria-current="page">{{ product.name }}</li>
       </ol>
     </nav>
+
     <div class="pd-card">
       <!-- Thư viện ảnh -->
       <div class="pd-gallery">
         <div class="pd-main">
           <img id="pd-main-img" src="{{ images[0] }}" alt="{{ product.name }}" />
-          <span class="pd-badge">{{ product.badge }} mỗi ngày</span>
+          <span class="pd-badge">{{ product.badge }}{% if not isCombo %} mỗi ngày{% endif %}</span>
           <button type="button" class="pd-zoom-btn" id="pd-zoom-open" aria-label="Phóng to ảnh">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -76,7 +85,7 @@ eleventyComputed:
         </p>
 
         <p class="pd-price">
-          <strong>{{ product.price | vnd }}/{{ product.unit }}</strong>
+          <strong>{{ product.price | vnd }}/{{ "combo" if isCombo else (product.unit or "kg") }}</strong>
           {% if product.oldPrice %}<del>{{ product.oldPrice | vnd }}</del>{% endif %}
         </p>
 
@@ -97,8 +106,21 @@ eleventyComputed:
           <p class="pd-desc">{{ product.description }}</p>
         {% endif %}
 
+        {% if product.items and product.items.length %}
+          <div class="pd-combo-items">
+            <p class="pd-label">Gồm có trong combo:</p>
+            <ul>
+              {% for line in product.items %}
+                <li>{{ line }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
         <fieldset class="pd-field">
-          <legend class="pd-label">Chọn khối lượng:</legend>
+          <legend class="pd-label">
+            {{ "Chọn quy cách combo:" if isCombo else "Chọn khối lượng:" }}
+          </legend>
           <div class="pd-weights">
             {% for w in weights %}
               <label class="pd-weight">
@@ -142,72 +164,71 @@ eleventyComputed:
           </a>
         </div>
       </div>
-
     </div>
-    <!-- mô tả -->
+
+    <!-- Mô tả / Dinh dưỡng / Đánh giá -->
     {% if product.detail %}
-    <section class="pd-tabs">
+      <section class="pd-tabs">
+        <div class="pd-tablist" role="tablist" aria-label="Thông tin sản phẩm">
+          <button type="button" role="tab" class="pd-tab is-active" id="tab-desc"
+                  aria-controls="panel-desc" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons.leaf | safe }}</svg>
+            {{ "Thành phần & cách nấu" if isCombo else "Mô tả sản phẩm" }}
+          </button>
+          <button type="button" role="tab" class="pd-tab" id="tab-nutri"
+                  aria-controls="panel-nutri" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons.list | safe }}</svg>
+            Thông tin dinh dưỡng
+          </button>
+          <button type="button" role="tab" class="pd-tab" id="tab-review"
+                  aria-controls="panel-review" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{{ icons.star | safe }}</svg>
+            Đánh giá khách hàng
+          </button>
+        </div>
 
-      <div class="pd-tablist" role="tablist" aria-label="Thông tin sản phẩm">
-        <button type="button" role="tab" class="pd-tab is-active" id="tab-desc"
-                aria-controls="panel-desc" aria-selected="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons.leaf | safe }}</svg>
-          Mô tả sản phẩm
-        </button>
-        <button type="button" role="tab" class="pd-tab" id="tab-nutri"
-                aria-controls="panel-nutri" aria-selected="false" tabindex="-1">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons.list | safe }}</svg>
-          Thông tin dinh dưỡng
-        </button>
-        <button type="button" role="tab" class="pd-tab" id="tab-review"
-                aria-controls="panel-review" aria-selected="false" tabindex="-1">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{{ icons.star | safe }}</svg>
-          Đánh giá khách hàng
-        </button>
-      </div>
-
-      <!-- Tab 1: Mô tả -->
-      <div class="pd-panel" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc">
-        <div class="pd-desc-grid">
-          <div class="pd-desc-text">
-            <h2>{{ product.detail.heading }}</h2>
-            {% for p in product.detail.paragraphs %}
-              <p>{{ p }}</p>
-            {% endfor %}
+        <!-- Tab 1: Mô tả -->
+        <div class="pd-panel" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc">
+          <div class="pd-desc-grid">
+            <div class="pd-desc-text">
+              <h2>{{ product.detail.heading }}</h2>
+              {% for p in product.detail.paragraphs %}
+                <p>{{ p }}</p>
+              {% endfor %}
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Tab 2: Dinh dưỡng -->
-      <div class="pd-panel" role="tabpanel" id="panel-nutri" aria-labelledby="tab-nutri" hidden>
-        {% if product.detail.nutrition %}
-          <table class="pd-nutrition">
-            <caption>{{ product.detail.nutrition.note }}</caption>
-            <tbody>
-              {% for r in product.detail.nutrition.rows %}
-                <tr><th scope="row">{{ r.label }}</th><td>{{ r.value }}</td></tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        {% else %}
-          <p>Thông tin dinh dưỡng đang được cập nhật.</p>
-        {% endif %}
-      </div>
+        <!-- Tab 2: Dinh dưỡng -->
+        <div class="pd-panel" role="tabpanel" id="panel-nutri" aria-labelledby="tab-nutri" hidden>
+          {% if product.detail.nutrition %}
+            <table class="pd-nutrition">
+              <caption>{{ product.detail.nutrition.note }}</caption>
+              <tbody>
+                {% for r in product.detail.nutrition.rows %}
+                  <tr><th scope="row">{{ r.label }}</th><td>{{ r.value }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% else %}
+            <p>Thông tin dinh dưỡng đang được cập nhật.</p>
+          {% endif %}
+        </div>
 
-      <!-- Tab 3: Đánh giá (tạm dùng dữ liệu đánh giá chung) -->
-      <div class="pd-panel" role="tabpanel" id="panel-review" aria-labelledby="tab-review" hidden>
-        <ul class="reviews-list">
-          {% for item in testimonials %}
-            {% include "testimonial-card.njk" %}
-          {% endfor %}
-        </ul>
-      </div>
-    </section>
-    {% endif %} 
+        <!-- Tab 3: Đánh giá (tạm dùng dữ liệu đánh giá chung) -->
+        <div class="pd-panel" role="tabpanel" id="panel-review" aria-labelledby="tab-review" hidden>
+          <ul class="reviews-list">
+            {% for item in testimonials %}
+              {% include "testimonial-card.njk" %}
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
+    {% endif %}
 
-    <!-- khối sản phẩm lien quan -->
+    <!-- Khối sản phẩm liên quan -->
     {% set relatedProducts = products | related(product, 4) %}
     <section class="products related">
       <div class="products-inner">
@@ -234,7 +255,6 @@ eleventyComputed:
             {% include "product-card.njk" %}
           {% endfor %}
         </ul>
-
       </div>
     </section>
   </div>

@@ -10,7 +10,7 @@ if (
     wheelMultiplier: 1,
     touchMultiplier: 1.5,
   });
-
+  // vòng lặp cđ
   function raf(time) {
     lenis.raf(time);
     requestAnimationFrame(raf);
@@ -52,12 +52,11 @@ if (searchBox) {
   const searchIcon = searchBox.querySelector("svg");
 
   function handleSearch() {
-    const keyword = searchInput.value.trim();
+    const keyword = searchInput.value.trim(); //xóa khoẳng trắng 2 đầu
     if (!keyword) {
-      searchInput.focus();
+      searchInput.focus(); //đặt trỏ chuột vào ô nhập liệu
       return;
     }
-    // window.location.href = `/san-pham/?q=${encodeURIComponent(keyword)}`;
     const base = window.location.pathname.startsWith("/tt-web-ban-rau")
       ? "/tt-web-ban-rau"
       : "";
@@ -74,7 +73,7 @@ if (searchBox) {
   if (searchIcon) {
     searchIcon.style.cursor = "pointer";
     searchIcon.addEventListener("click", (e) => {
-      e.stopPropagation();
+      e.stopPropagation(); //Chặn không cho cú click này "truyền" lên tới document
       // Nếu đang ở mobile (< 992px) và ô tìm kiếm chưa mở thì bung ra trước
       if (window.innerWidth < 992 && !searchBox.classList.contains("is-open")) {
         searchBox.classList.add("is-open");
@@ -123,27 +122,70 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  //tìm all pt có hiệu ứng chuyển động
   const targets = document.querySelectorAll("[data-animate]");
-  if (!targets.length) return;
+  if (!targets.length) return; //
 
+  //theo dõi phần tử xh trong khung nhìn
   if (!("IntersectionObserver" in window)) {
     targets.forEach((el) => el.classList.add("is-visible"));
     return;
   }
 
+  //tạo bộ theo dõi
   const observer = new IntersectionObserver(
     (entries, obs) => {
+      //ds thẻ vừa thay đổi trạng thái
       entries.forEach((entry) => {
+        //kt có nằm trong vùng nhìn thấy
         if (!entry.isIntersecting) return;
         entry.target.classList.add("is-visible");
-        obs.unobserve(entry.target);
+        obs.unobserve(entry.target); //ngừng theo dõi
       });
     },
     {
-      threshold: 0.12,
-      rootMargin: "0px 0px -30px 0px",
+      threshold: 0.12, //phần dt mh kích hoạt
+      rootMargin: "0px 0px -30px 0px", //lướt 30 px thì cuộn lên
     },
   );
 
-  targets.forEach((el) => observer.observe(el));
+  targets.forEach((el) => observer.observe(el)); //đưa pt vào bộ theo dõi
+});
+
+// combo
+document.querySelectorAll(".cm-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const combo = {
+      id: btn.dataset.comboId,
+      name: btn.dataset.comboName,
+      price: Number(btn.dataset.comboPrice),
+      qty: 1,
+    };
+
+    // Nếu dự án của bạn đã có hàm addToCart(), gọi lại ở đây:
+    if (typeof window.addToCart === "function") {
+      window.addToCart(combo);
+    }
+
+    const originalText = btn.textContent;
+    btn.classList.add("is-added");
+    btn.textContent = "✓ Đã thêm";
+
+    const toast = document.createElement("div");
+    toast.className = "cm-toast";
+    toast.textContent = `Đã thêm "${combo.name}" vào giỏ hàng`;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+      btn.classList.remove("is-added");
+      btn.textContent = originalText;
+      toast.remove();
+    }, 1800);
+  });
+});
+document.addEventListener("click", (e) => {
+  if (e.target.closest(".cm-btn") || e.target.closest("a")) return;
+  const card = e.target.closest(".cm-card[data-detail-url]");
+  if (!card) return;
+  window.location.href = card.dataset.detailUrl;
 });

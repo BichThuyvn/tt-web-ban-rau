@@ -79,6 +79,7 @@
     data.shippingMethods.find((m) => m.id === el.shipping.value);
   const feeOf = (m, subtotal) =>
     m.freeFrom != null && subtotal >= m.freeFrom ? 0 : m.fee;
+  //giảm giá
   const discountOf = (subtotal) => {
     if (!coupon) return 0;
     return coupon.type === "percent"
@@ -265,6 +266,7 @@
     address: (v) => v.trim().length >= 5 || "Vui lòng nhập địa chỉ cụ thể",
   };
 
+  //kiểm tra tính hợp lệ của ô dữ liệu trên thanh toán
   function check(name) {
     const field = el[name];
     const result = rules[name](field.value);
@@ -276,6 +278,7 @@
     return !message;
   }
 
+  // kiểm tra tính hợp lệ của all input trên cùng 1 lúc
   function validate() {
     let firstBad = null;
     Object.keys(rules).forEach((name) => {

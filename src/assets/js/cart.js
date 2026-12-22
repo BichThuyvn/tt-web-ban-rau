@@ -1,4 +1,13 @@
 (() => {
+  const BASE = window.location.pathname.startsWith("/tt-web-ban-rau")
+    ? "/tt-web-ban-rau"
+    : "";
+  const withBase = (path) => {
+    if (!path || /^(https?:|data:|blob:)/.test(path)) return path;
+    const clean = path.startsWith("/") ? path : `/${path}`;
+    return BASE && !clean.startsWith(BASE) ? `${BASE}${clean}` : clean;
+  };
+
   const KEY = "cart";
   const DEFAULT_WEIGHT = "1kg";
 
@@ -6,20 +15,21 @@
   const vnd = (n) => nf.format(Math.round(n)) + "đ";
   const $ = (sel) => document.querySelector(sel);
   const clampQty = (v) => Math.min(99, Math.max(1, Math.floor(Number(v)) || 1));
-  const keyOf = (i) => `${i.sku || i.name}|${i.weight}`;
+  const keyOf = (i) => `${i.sku || i.name}|${i.weight}`; // chuỗi định danh
 
-  // Quy đổi khối lượng ("500g" -> 0.5, "1kg" -> 1, "2kg" -> 2) đồng bộ với checkout-page.js
+  // Quy đổi khối lượng ("500g" -> 0.5, "1kg" -> 1, "2kg" -> 2, "1 combo" -> 1) đồng bộ với checkout-page.js
   const weightKg = (w) => {
     const m = String(w || "")
       .trim()
       .toLowerCase()
       .match(/^([\d.,]+)\s*(kg|g)$/);
-    if (!m) return 1;
+    if (!m) return 1; // định dạng không phải g/kg (vd: "1 combo") -> nhân hệ số 1
     const n = parseFloat(m[1].replace(",", "."));
     return (m[2] === "g" ? n / 1000 : n) || 1;
   };
   const kgOf = (i) => weightKg(i.weight) * i.quantity;
 
+  // Load sản phẩm trong giỏ hàng từ localStorage
   const load = () => {
     try {
       const data = JSON.parse(localStorage.getItem(KEY));
@@ -31,6 +41,7 @@
 
   let items = load();
 
+  // Cập nhật khi thay đổi
   function commit() {
     try {
       localStorage.setItem(KEY, JSON.stringify(items));
@@ -70,9 +81,10 @@
     const item = {
       name: raw.name,
       sku: raw.sku || "",
-      image: raw.image || "",
+      image: withBase(raw.image || ""),
       price: Number(raw.price) || 0,
       weight: raw.weight || DEFAULT_WEIGHT,
+      unit: raw.unit || "kg", // "kg" cho rau củ lẻ, "combo" cho combo nấu ăn
       quantity: clampQty(raw.quantity),
       checked: true,
     };
@@ -109,6 +121,7 @@
     const fee = Number(page.dataset.fee) || 0;
     const tpl = $("#cart-item-tpl");
 
+    // Biến mảng items thành list hiển thị ra giao diện
     list.replaceChildren(
       ...items.map((item, index) => {
         const li = tpl.content.firstElementChild.cloneNode(true);
@@ -120,7 +133,11 @@
         li.classList.toggle("is-unchecked", !isChecked);
 
         const img = li.querySelector("img");
-        img.src = item.image;
+        img.src = withBase(item.image);
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = withBase("/assets/images/rau-muong.jpg");
+        };
         img.alt = item.name;
 
         li.querySelector(".cart-item-name").textContent = item.name;
@@ -129,9 +146,10 @@
         if (item.sku) sku.querySelector("span").textContent = item.sku;
         else sku.remove();
 
+        const unitLabel = item.unit === "combo" ? "combo" : "kg";
         li.querySelector(".cart-item-weight").textContent = item.weight;
         li.querySelector(".cart-item-price").textContent =
-          `${vnd(item.price)}/kg`;
+          `${vnd(item.price)}/${unitLabel}`;
         li.querySelector(".cart-qty-input").value = item.quantity;
         li.querySelector(".cart-item-total").textContent = vnd(
           item.price * kgOf(item),
@@ -140,7 +158,7 @@
       }),
     );
 
-    // Lọc các sản phẩm được tick chọn để tính tiền theo đúng số kg
+    // Lọc các sản phẩm được tick chọn để tính tiền theo đúng số kg / số combo
     const selectedItems = items.filter((i) => i.checked !== false);
     const subtotal = selectedItems.reduce((s, i) => s + i.price * kgOf(i), 0);
     const shipping =
@@ -168,10 +186,10 @@
     $("#cart-empty").hidden = items.length > 0;
   }
 
-  // Sự kiện
+  // Sự kiện custom từ nơi khác bắn vào
   document.addEventListener("cart:add", (e) => add(e.detail));
 
-  // Nút "Thêm vào giỏ" trên thẻ sản phẩm
+  // Nút "Thêm vào giỏ" trên thẻ sản phẩm lẻ
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".product-card .product-btn");
     if (!btn || btn.disabled) return;
@@ -183,8 +201,36 @@
       sku: card.dataset.sku,
       image: card.querySelector(".product-thumb img")?.getAttribute("src"),
       price: card.dataset.price,
+      unit: "kg",
       quantity: 1,
     });
+  });
+
+  // Nút "+ Thêm combo" trên khối Combo nấu ăn
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".cm-btn");
+    if (!btn || btn.disabled) return;
+    const card = btn.closest(".cm-card");
+
+    add({
+      name: btn.dataset.comboName,
+      sku: btn.dataset.comboId,
+      image: card?.querySelector(".cm-media img")?.getAttribute("src") || "",
+      price: Number(btn.dataset.comboPrice) || 0,
+      weight: "1 combo",
+      unit: "combo",
+      quantity: 1,
+    });
+
+    const originalText = btn.textContent;
+    btn.classList.add("is-added");
+    btn.textContent = "✓ Đã thêm";
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.classList.remove("is-added");
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }, 1500);
   });
 
   if (list) {
