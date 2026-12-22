@@ -42,6 +42,19 @@
   };
   const kgOf = (i) => weightKg(i.weight) * i.quantity;
 
+  // ---------- Combo / đơn vị ----------
+  const isComboItem = (i) =>
+    i?.type === "combo" ||
+    i?.isCombo === true ||
+    /^(combo|set)[-_]/i.test(String(i?.id || i?.slug || i?.sku || ""));
+
+  const unitLabelOf = (i) => i?.unit || (isComboItem(i) ? "combo" : "kg");
+
+  const qtyOf = (i) =>
+    isComboItem(i) ? Math.max(1, Number(i.quantity) || 1) : kgOf(i);
+
+  const lineTotalOf = (i) => Number(i.price || 0) * qtyOf(i);
+
   let items = load();
   let coupon = null;
 
@@ -54,7 +67,6 @@
       ...items.map((item) => {
         const li = tpl.content.firstElementChild.cloneNode(true);
         const img = $("img", li);
-        // img.src = item.image || "";
         img.src = withBase(item.image || "");
         img.alt = item.name;
 
@@ -64,17 +76,22 @@
         if (item.sku) sku.textContent = `Mã: ${item.sku}`;
         else sku.remove();
 
-        const kg = kgOf(item);
-        $(".co-item-qty", li).textContent = `${nf.format(kg)} kg`;
-        $(".co-item-price", li).textContent = `${vnd(item.price)}/kg`;
-        $(".co-item-total", li).textContent = vnd(item.price * kg);
+        const combo = isComboItem(item);
+        const unit = unitLabelOf(item);
+        const qty = qtyOf(item);
+
+        $(".co-item-qty", li).textContent = `${nf.format(qty)} ${unit}`;
+        $(".co-item-price", li).textContent = combo
+          ? `${vnd(item.price)}/${unit}`
+          : `${vnd(item.price)}/kg`;
+        $(".co-item-total", li).textContent = vnd(lineTotalOf(item));
         return li;
       }),
     );
   }
 
   // ---------- Tính tiền ----------
-  const subtotalOf = () => items.reduce((s, i) => s + i.price * kgOf(i), 0);
+  const subtotalOf = () => items.reduce((s, i) => s + lineTotalOf(i), 0);
   const currentMethod = () =>
     data.shippingMethods.find((m) => m.id === el.shipping.value);
   const feeOf = (m, subtotal) =>
@@ -203,7 +220,6 @@
   });
 
   // ---------- Địa chỉ: Tỉnh/Thành phố -> Phường/Xã ----------
-  // const DATA_URL = "/assets/data";
   const DATA_URL = `${BASE}/assets/data`;
   const wardCache = {};
 
@@ -266,7 +282,6 @@
     address: (v) => v.trim().length >= 5 || "Vui lòng nhập địa chỉ cụ thể",
   };
 
-  //kiểm tra tính hợp lệ của ô dữ liệu trên thanh toán
   function check(name) {
     const field = el[name];
     const result = rules[name](field.value);
@@ -278,7 +293,6 @@
     return !message;
   }
 
-  // kiểm tra tính hợp lệ của all input trên cùng 1 lúc
   function validate() {
     let firstBad = null;
     Object.keys(rules).forEach((name) => {
@@ -328,8 +342,9 @@
       items: items.map((i) => ({
         sku: i.sku,
         name: i.name,
-        weight: i.weight,
-        quantity: i.quantity,
+        unit: unitLabelOf(i),
+        weight: isComboItem(i) ? null : i.weight,
+        quantity: qtyOf(i),
         price: i.price,
       })),
       clientTotals: {
@@ -379,7 +394,9 @@
         name: i.name,
         image: i.image,
         price: i.price,
-        kg: kgOf(i),
+        unit: unitLabelOf(i),
+        quantity: qtyOf(i),
+        kg: isComboItem(i) ? 0 : kgOf(i),
       })),
       totals: {
         subtotal: t.subtotal,
@@ -429,7 +446,6 @@
       const result = await sendOrder(order);
       saveSummary(result.code, order);
 
-      // Chỉ xóa các món đã đặt hàng, giữ lại các món khách không tick chọn trong giỏ
       const allCart = JSON.parse(localStorage.getItem(KEY) || "[]");
       const remaining = allCart.filter((i) => i.checked === false);
       if (remaining.length) {
@@ -438,7 +454,6 @@
         localStorage.removeItem(KEY);
       }
 
-      // location.href ="/dat-hang-thanh-cong/?code=" + encodeURIComponent(result.code);
       location.href = `${BASE}/dat-hang-thanh-cong/?code=${encodeURIComponent(result.code)}`;
     } catch {
       errorBox.textContent =
